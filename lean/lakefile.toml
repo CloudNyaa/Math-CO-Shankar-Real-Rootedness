@@ -42,3 +42,6 @@ name = "ShankarBridge"
 
 [[lean_lib]]
 name = "ShankarAudit"
+
+[[lean_lib]]
+name = "ShankarDiagnostics"
