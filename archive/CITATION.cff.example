@@ -1,0 +1,24 @@
+# DRAFT: after the maintainer confirms creator identity and applicable licence,
+# complete authors and licence, validate the file, then copy to /CITATION.cff.
+cff-version: 1.2.0
+message: "Please cite the exact archived version of this research artifact."
+title: "Real-rootedness of a descent polynomial of restricted lattice words: A proof of Shankar's Conjecture 9.1"
+type: software
+authors: []
+version: 1.0.0
+repository-code: "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness"
+abstract: "Lean 4 formalization, mathematical manuscript and exact computational diagnostics for Shankar's Conjecture 9.1. The formalization establishes the descent-coefficient formula, real-rootedness and distinct negative zeros. Generated with substantive AI assistance under the direction of the research maintainer; see AI-DISCLOSURE.md."
+keywords:
+  - combinatorics
+  - descent polynomials
+  - real-rootedness
+  - formal verification
+  - Lean 4
+references:
+  - type: article
+    title: "Avoiding patterns with three distinct letters in Canon Permutations"
+    authors:
+      - family-names: Shankar
+        given-names: Umesh
+    year: 2026
+    url: "https://arxiv.org/abs/2608.30002v2"
