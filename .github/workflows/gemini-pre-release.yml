@@ -1,7 +1,12 @@
 name: Gemini pre-release remediation audit
 on:
   push:
-    branches: ['review/gemini-pre-release']
+    branches: [main, 'review/gemini-pre-release']
+    paths:
+      - 'lean/**'
+      - 'paper/main.tex'
+      - 'tools/**'
+      - '.github/workflows/gemini-pre-release.yml'
   workflow_dispatch:
 permissions:
   contents: read
