@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'lean/**'
-      - 'paper/**'
+      - 'paper/main.tex'
       - 'tools/**'
       - '.github/workflows/shankar-lean.yml'
 
