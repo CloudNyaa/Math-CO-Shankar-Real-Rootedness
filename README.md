@@ -1,32 +1,49 @@
-# Real-rootedness of restricted lattice-word descent polynomials
+# Real-rootedness of a descent polynomial of restricted lattice words
 
-**Status: complete Lean proof of Shankar's Conjecture 9.1; independent review and priority verification pending.** This project concerns Umesh Shankar, [Avoiding patterns with three distinct letters in Canon Permutations](https://arxiv.org/abs/2608.30002v2).
+### A proof of Shankar's Conjecture 9.1
 
-For k >= 1, let W_k be the regular three-letter lattice words with k copies of each letter avoiding 231, equivalently with all 1s preceding all 3s. Let B_k(x) be the sum of x^des(w) over W_k. We prove that B_k has only real zeros, and for k >= 3 it has degree k and k distinct negative zeros. We also obtain an explicit binomial coefficient formula.
+*Mathematical research manuscript · 8 December 2026 · Authorship not assigned*
 
-## Standalone archive
+**[Read the complete paper in your browser](paper/README.md)** · [LaTeX source](paper/main.tex) · [Compiled PDF and build records (ZIP)](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606)
 
-This repository preserves the result from [CloudNyaa/MATH at the source revision](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). The original Lean run is retained as verification evidence, not represented as a new standalone replay. See [handoff](HANDOFF.md) for the precise provenance, remaining review and release requirements.
+## Abstract
 
-## Materials
+We give an elementary proof of Conjecture 9.1 in [Umesh Shankar's preprint on pattern avoidance in canon permutations](https://arxiv.org/abs/2608.30002v2). A binomial coefficient formula for the descent distribution is obtained by a reflection argument. A differential identity with an auxiliary polynomial, whose zeros are controlled by Rolle's theorem, then proves real-rootedness. For $k\geq3$ the zeros are simple and negative. Only three nontrivial small cases require direct rational evaluations; no computer-assisted root counting is needed. The original conjecture, coefficient formula, and simple negative root count are formalized in Lean 4.
 
-- [Paper source](paper/main.tex): analytic argument, exact sign certificates and formal-verification disclosure.
-- [Lean proof](lean/): 12 modules, pinned Lean/Mathlib. The original theorem is `ShankarBridge.original_conjecture`; `ShankarAudit.paper_conjecture` is stated directly on 231-avoiding lattice words.
-- [Verification record](records/2026-12-08-statement-audit.md) and [original theorem replay](records/2026-12-07-lean-original-conjecture.md): source revision, actual CI checks and axiom outputs.
-- [Computation](tools/verify.py) and [literal-pattern audit](tools/verify_literal_231.py): supplementary exact finite checks.
-- [Status](STATUS.md), [inventory](ARTIFACTS.json), [reproduction](REPRODUCE.md), [priority audit](PRIORITY_AUDIT.md), [review](REVIEW.md), and [contribution disclosure](AI-DISCLOSURE.md).
+## Main result
 
-## Reproduce
+Let $\mathcal W_k$ be the set of regular three-letter lattice words containing $k$ copies of each letter and avoiding 231. By Shankar's characterization, every 1 precedes every 3. Put
 
-From this project directory:
+$$
+B_k(x)=\sum_{w\in\mathcal W_k}x^{\operatorname{des}(w)}.
+$$
 
-~~~sh
-python3 tools/verify.py
-python3 tools/verify_literal_231.py
-cd lean
-lake exe cache get
-lake build
-lake env lean -DwarningAsError=true "$PWD/ShankarAudit.lean"
-~~~
+**Theorem.** For every $k\geq1$, $B_k$ has only real zeros. For $k\geq3$, it has degree $k$ and $k$ distinct negative zeros.
 
-The [verified run](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) passed 12/12 modules. Final theorems depend only on the standard classical axioms; finite native diagnostics are not dependencies of the proof. The manuscript and formalization were generated with substantial AI contribution; final author and licence terms remain unassigned. No priority, independent human review, formal submission, DOI or acceptance is claimed.
+**Coefficient formula.** With out-of-range binomial coefficients interpreted as zero,
+
+$$
+[x^d]B_k(x)=\binom{2k-2}{d}\binom{k}{d}-2\binom{2k-2}{d-1}\binom{k}{d+1}+\binom{2k-2}{d-2}\binom{k}{d+2}.
+$$
+
+The manuscript credits Shankar's conjecture, characterization and previous unrefined enumeration (Theorem 6.2). The new argument addresses the descent-refined formula and real-rootedness. Priority remains provisional.
+
+## Formal verification and supplementary materials
+
+The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807) passed all 12 Lean module jobs and the manuscript/diagnostics job. The literal-paper theorem and strengthened conclusions depend only on the standard axioms. The finite diagnostics do not substitute for the proof.
+
+| Material | Location |
+|---|---|
+| Complete analytic proof | [Paper](paper/README.md) |
+| Lean formalization | [lean/](lean/) |
+| Exact finite diagnostics | [tools/](tools/) |
+| Reproduction instructions | [REPRODUCE.md](REPRODUCE.md) |
+| Formal statement audit | [Verification record](records/2026-12-08-statement-audit.md) |
+| Source provenance and transfer | [HANDOFF.md](HANDOFF.md) |
+| Independent review and priority | [REVIEW.md](REVIEW.md), [PRIORITY_AUDIT.md](PRIORITY_AUDIT.md) |
+| AI contributions | [AI-DISCLOSURE.md](AI-DISCLOSURE.md) |
+| Current evidence | [STATUS.md](STATUS.md) |
+
+The review manuscript remains the primary presentation. The executable Lean and Python supplement can be archived as research software alongside the full manuscript. [Archive preparation](archive/README.md) is separate from the mathematical paper. No DOI, formal submission, author endorsement, or first-proof determination is claimed. The AI-assisted research nature is disclosed; the final creator attribution, licence and deposit eligibility remain to be confirmed.
+
+This project was transferred from the [original source revision in CloudNyaa/MATH](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). The paper source and 19 other inventoried scientific files were preserved byte for byte.
