@@ -10,7 +10,7 @@ This is a release-preparation checklist, not a published release or DOI.
 - [x] All 12 Lean jobs and the manuscript/finite diagnostics job passed in the independent repository: [run 47880274807](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807).
 - [x] AI contribution and limitations disclosed; independent review and historical priority remain open.
 - [x] Original unassigned manuscript PDF and verification evidence preserved at commit `0bd0472d3c05248b207128ad8136399a59fff922`.
-- [ ] Rebuild and verify the attributed CloudNya PDF before release.
+- [x] Rebuilt and verified the CloudNya PDF: commit `b525715039a5cd0fb001c096f75e95055a0959be`; [build and checksum](../records/attributed-manuscript/). English-text scan and scientific source integrity checks passed.
 
 ## Deposit metadata and release
 
