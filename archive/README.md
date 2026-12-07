@@ -8,11 +8,11 @@ The repository is presented as a mathematical research manuscript. Its accompany
 - Resource type: Software
 - Proposed version: 1.0.0 (not released)
 - Related work: [Shankar's original preprint, v2](https://arxiv.org/abs/2608.30002v2), relation References; do not reuse its DOI for this distinct object.
-- Creator(s): confirm actual responsible human citation identity and contribution; do not list ChatGPT as a creator.
+- Creator: CloudNya (the maintainer's designated public research name). ChatGPT is not a creator; see the contribution disclosure.
 - Licence: confirm rights for the code and manuscript before selecting a licence.
 - DOI: not assigned.
 
-The [root Zenodo metadata](../.zenodo.json) is an intentionally incomplete deposit draft: `creators` is empty and the licence is not chosen. Complete these mandatory fields before creating any release or deposit. The [citation template](CITATION.cff.example) likewise requires creator confirmation before it can become `CITATION.cff`. The earlier [example](zenodo.json.example) is historical. For GitHub archiving it takes precedence over `CITATION.cff`; see [official documentation](https://help.zenodo.org/docs/github/describe-software/zenodo-json/). Keep the paper-first repository presentation.
+The [root Zenodo metadata](../.zenodo.json) and [citation metadata](../CITATION.cff) name CloudNya. The licence is not yet selected; confirm rights and licence before release or deposit. Earlier examples are historical. For GitHub archiving it takes precedence over `CITATION.cff`; see [official documentation](https://help.zenodo.org/docs/github/describe-software/zenodo-json/). Keep the paper-first repository presentation.
 
 ## Eligibility and responsibility
 
@@ -21,9 +21,9 @@ Read [Zenodo's generative AI policy](https://support.zenodo.org/help/en-gb/13-po
 ## Freeze and deposit
 
 1. Keep the complete paper, TeX source, Lean modules, lockfile, scripts and verification evidence together. Include the compiled PDF itself in the deposit; an expiring Actions link is not archival evidence. The [archival PDF](../paper/paper.pdf) is tracked with the [original CI build evidence](../records/standalone-verification/) at commit `0bd0472d3c05248b207128ad8136399a59fff922`. The [verified PDF ZIP](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606) is the source of these exact bytes. See [release checklist](RELEASE-CHECKLIST.md).
-2. Confirm creators, licence, disclosure, scope and acceptance under Zenodo's policy.
+2. Confirm licence, disclosure, scope and acceptance under Zenodo's policy.
 3. Either deposit the complete research package manually as Software, or [enable this repository](https://help.zenodo.org/docs/github/enable-repository/) in Zenodo and create a versioned GitHub release with completed metadata. Confirm the archived files actually include the manuscript PDF, or include it by manual deposit. Avoid depositing the same object twice.
 4. If manually depositing, use [Reserve a DOI](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) if needed, and publish only once the record is ready. A reserved but unpublished DOI is not equivalent to an archived public record.
 5. After publication, verify the version-specific DOI and its contents and use that DOI when contacting the original author. Later material changes should receive a new version. A DOI is evidence of availability and provenance, not a legal monopoly on mathematical ideas or a guarantee of priority.
 
-The [original source](../HANDOFF.md), exact scientific payload inventory and verification record remain preserved. No licence, creator, release, DOI or formal submission has been assigned by this preparation.
+The [original source](../HANDOFF.md), exact scientific payload inventory and verification record remain preserved. CloudNya is the designated creator. No licence, release, DOI or formal submission has been assigned by this preparation.
