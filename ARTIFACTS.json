@@ -3,7 +3,7 @@
   "project_id": "math.CO/shankar-real-rootedness",
   "source_revision": "17317916d57a27fc2f8635c6e27131c98ba51f31",
   "inventory_date": "2026-12-07",
-  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit. The current manuscript attribution revision is separately recorded; the original verified mathematical payload remains traceable.",
+  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit. The current manuscript attribution revision is separately recorded; the original verified mathematical payload remains traceable. Release-review branch changes are recorded separately and are not represented as already verified.",
   "artifacts": [
     {
       "path": "paper/main.tex",
@@ -46,20 +46,26 @@
     {
       "path": "lean/ShankarAnalytic.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 18990,
-      "git_blob_sha1": "08cde67c98fd1c14005d6e45620a9651edc61142",
+      "bytes": 20978,
+      "git_blob_sha1": "d09edd3ea107cc5e567a400264ca9a2a5afa19cd",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "08cde67c98fd1c14005d6e45620a9651edc61142",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarAudit.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 4047,
-      "git_blob_sha1": "7e85407d6efb0fb97a837217ec180321f6f8aa39",
+      "bytes": 6379,
+      "git_blob_sha1": "0382dca64a84f03f3046049a62f6dd6048272141",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "7e85407d6efb0fb97a837217ec180321f6f8aa39",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarBallotEnds.lean",
@@ -73,20 +79,26 @@
     {
       "path": "lean/ShankarBridge.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 12243,
-      "git_blob_sha1": "cab9ff95c7d132278b7fa54693be5de31076b4b2",
+      "bytes": 12299,
+      "git_blob_sha1": "00d95aaa8fba0bc797b78a0fbc356b0284905662",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "cab9ff95c7d132278b7fa54693be5de31076b4b2",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarCoefficients.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 10222,
-      "git_blob_sha1": "29010720a9600459b04deba77b59281ce03dd385",
+      "bytes": 10270,
+      "git_blob_sha1": "8833bf4c2f4e82a2e7f00ede286132a72c45c1fd",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "29010720a9600459b04deba77b59281ce03dd385",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarConvolution.lean",
@@ -100,11 +112,14 @@
     {
       "path": "lean/ShankarGaps.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 7611,
-      "git_blob_sha1": "d7a1c8a13f2b6cf81c74f24cf11e085b2ffa54f0",
+      "bytes": 7648,
+      "git_blob_sha1": "8a14c98b745d771b4064127e31623250dff6d451",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "d7a1c8a13f2b6cf81c74f24cf11e085b2ffa54f0",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarHalves.lean",
@@ -118,20 +133,26 @@
     {
       "path": "lean/ShankarReflection.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 11040,
-      "git_blob_sha1": "126ebb5e98954ad3869385da955358b5f359af2c",
+      "bytes": 11111,
+      "git_blob_sha1": "9bc668160d883b8c533a9e2f6778941eebe8b9c3",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "126ebb5e98954ad3869385da955358b5f359af2c",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarRoots.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 20211,
-      "git_blob_sha1": "c293e207f8668a0144bcc049235db342a1dfe41f",
+      "bytes": 20239,
+      "git_blob_sha1": "03239cee466c09b18d80c58dcac9b03625264b9d",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "c293e207f8668a0144bcc049235db342a1dfe41f",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/ShankarRunCoordinates.lean",
@@ -145,11 +166,14 @@
     {
       "path": "lean/ShankarWords.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 15334,
-      "git_blob_sha1": "02637e1ed8f212c1718a4b70418b77267fee0c11",
+      "bytes": 14988,
+      "git_blob_sha1": "09c48d27cd2332006d9eb92ff111f0cf6ea22d87",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "02637e1ed8f212c1718a4b70418b77267fee0c11",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/lake-manifest.json",
@@ -163,11 +187,14 @@
     {
       "path": "lean/lakefile.toml",
       "role": "Pinned Lean/Mathlib build configuration",
-      "bytes": 872,
-      "git_blob_sha1": "62f024df864ff10500d1a2c25d66e63509ae5ce2",
+      "bytes": 914,
+      "git_blob_sha1": "441f0514887fe6f6cebb479ac455812b3a9ccf9d",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "62f024df864ff10500d1a2c25d66e63509ae5ce2",
+      "previous_verification_status": "passed",
+      "release_review_status": "pending actual branch CI replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
     },
     {
       "path": "lean/lean-toolchain",
@@ -177,6 +204,13 @@
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarDiagnostics.lean",
+      "role": "Optional finite native-computation diagnostic, not a main proof dependency",
+      "bytes": 713,
+      "git_blob_sha1": "1bef6ffaf3e9faa1cfecddf74dae1176943661f0",
+      "release_review_status": "pending separate replay"
     }
   ],
   "generated_artifacts": [],
