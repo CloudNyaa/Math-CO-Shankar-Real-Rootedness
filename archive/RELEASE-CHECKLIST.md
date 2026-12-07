@@ -6,13 +6,16 @@ This is a release-preparation checklist, not a published release or DOI.
 
 - [x] Complete mathematical manuscript with abstract, theorem statements, proofs and bibliography.
 - [x] Canonical TeX source, GitHub-readable manuscript and attribution to the conjecture's original author.
-- [x] All 19 non-manuscript scientific source files checked against their original Git blob IDs; the manuscript attribution revision is recorded separately in ARTIFACTS.json.
+- [x] Original source history retained; all 21 current scientific source files matched their revised Git blob identifiers and byte counts in the final integrated audit. The generated PDF checksum is recorded separately in ARTIFACTS.json.
 - [x] All 12 Lean jobs and the manuscript/finite diagnostics job passed in the independent repository: [run 47880274807](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807).
 - [x] ChatGPT verification design and execution, and CloudNya-confirmed separate-context Gemini blind review, disclosed. Independent human review and historical priority remain open.
 - [x] Original unassigned manuscript PDF and verification evidence preserved at commit `0bd0472d3c05248b207128ad8136399a59fff922`.
 - [x] Earlier attribution-only manuscript build and verification: commit `b525715039a5cd0fb001c096f75e95055a0959be`; [build and checksum](../records/attributed-manuscript/). English-text scan and scientific source integrity checks passed for that revision.
 - [x] Rebuilt the manuscript PDF with the updated three-party research contribution statement at commit `963f4c94de1250d3149d6e470e74b4a24781b024`; independently compiled review artifact from the same TeX revision was rendered and visually inspected on all five pages.
-- [ ] Complete and verify the five Gemini review recommendations on the dedicated review branch before integrating the changes. See [pre-release review record](../records/2026-12-08-gemini-pre-release-review.md).
+- [x] Complete all five Gemini recommendations and integrate via pull request #1, preserving all main-only manuscript and review records.
+- [x] All twelve proof modules and the eleven audited declarations passed the final integrated replay, with native computation confined to the optional diagnostic. Exact Python checks passed.
+- [x] Rebuild the synchronized manuscript with five additional theorem declarations; confirm five pages, CloudNya attribution, English text audit and exact PDF checksum. See [final integrated verification](../records/2026-12-08-final-integrated-verification.md).
+- [ ] New page-by-page visual inspection of the final rebuilt PDF (preceding manuscript was inspected).
 
 ## Deposit metadata and release
 
