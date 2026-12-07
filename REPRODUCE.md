@@ -2,7 +2,7 @@
 
 Work from this project directory. CPU only; Python 3.9+ standard library, and Lean 4.19.0 with Mathlib v4.19.0 as pinned in lean/. Retain the exact dependency manifest.
 
-**Windows:** Prefer a short checkout path (for example, `C:\\math\\shankar`) or enable Windows long-path support in the operating system and applicable tools. Deep paths can exceed the legacy 260-character limit when `lake exe cache get` extracts Mathlib v4.19.0 cache files.
+**Windows:** Prefer a short checkout path (for example, `C:\math\shankar`) or enable Windows long-path support in the operating system and applicable tools. Deep paths can exceed the legacy 260-character limit when `lake exe cache get` extracts Mathlib v4.19.0 cache files.
 
 ## Full formal proof
 
@@ -14,7 +14,7 @@ lake env lean -DwarningAsError=true "$PWD/ShankarBridge.lean"
 lake env lean -DwarningAsError=true "$PWD/ShankarAudit.lean"
 ~~~
 
-Expected: original conjecture, literal 231-avoidance equivalence, coefficient formula, degree, and distinct negative roots, all with the standard three axioms. The release-audit branch also exports relative-order avoidance, `Splits`, and strict interlacing; consult the actual replay result before citing these new declarations. The [actual full verification run](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) and [audit record](records/2026-12-08-statement-audit.md) identify the source revision and proof dependencies.
+Expected: original conjecture, literal 231-avoidance equivalence, coefficient formula, degree, and distinct negative roots, all with the standard three axioms. The extended audit also exports relative-order avoidance, `Splits`, and strict interlacing, verified in [the extended replay](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169). The [actual full verification run](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) and [audit record](records/2026-12-08-statement-audit.md) identify the source revision and proof dependencies.
 
 ## Supplementary finite checks
 
