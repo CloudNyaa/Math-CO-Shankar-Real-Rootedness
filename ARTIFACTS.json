@@ -8,11 +8,12 @@
     {
       "path": "paper/main.tex",
       "role": "Revised analytic manuscript; formal verification, prior-work attribution, and limitations",
-      "bytes": 11834,
-      "git_blob_sha1": "d6d62cdcccc25ca9f26e52f4d0b5de1b1dc377cd",
+      "bytes": 11987,
+      "git_blob_sha1": "71f77c7f004ef749c78c3d9eb52b6db22ef6b2fd",
       "original_git_blob_sha1": "80f288258bf5bd341e8484a83769720a5ec76c35",
       "original_bytes": 11774,
-      "revision_note": "CloudNya attribution and disclosure wording only; mathematical text unchanged. Original source blob remains in history."
+      "revision_note": "CloudNya attribution and disclosure of ChatGPT verification design and execution and maintainer-confirmed separate-context Gemini blind review; mathematical text unchanged. Original and previous source blobs remain in history.",
+      "previous_git_blob_sha1": "d6d62cdcccc25ca9f26e52f4d0b5de1b1dc377cd"
     },
     {
       "path": "tools/check.py",
