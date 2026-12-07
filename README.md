@@ -28,6 +28,10 @@ $$
 
 The manuscript credits Shankar's conjecture, characterization and previous unrefined enumeration (Theorem 6.2). The new argument addresses the descent-refined formula and real-rootedness. Priority remains provisional.
 
+## Research contributions and verification
+
+CloudNya is the sole named author and archive creator, and has confirmed reading the manuscript and accepting responsibility for the research record. OpenAI ChatGPT developed the proof, designed and executed the verification strategy, and prepared the manuscript, formalization and computational diagnostics. CloudNya confirms a separate-context blind review by Google Gemini without access to the preceding ChatGPT research conversation. This AI review is distinct from the documented Lean verification and does not constitute independent human peer review. See the [full contribution statement](AI-DISCLOSURE.md).
+
 ## Formal verification and supplementary materials
 
 The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807) passed all 12 Lean module jobs and the manuscript/diagnostics job. The literal-paper theorem and strengthened conclusions depend only on the standard axioms. The finite diagnostics do not substitute for the proof.
@@ -41,7 +45,7 @@ The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-R
 | Formal statement audit | [Verification record](records/2026-12-08-statement-audit.md) |
 | Source provenance and transfer | [HANDOFF.md](HANDOFF.md) |
 | Independent review and priority | [REVIEW.md](REVIEW.md), [PRIORITY_AUDIT.md](PRIORITY_AUDIT.md) |
-| AI contributions | [AI-DISCLOSURE.md](AI-DISCLOSURE.md) |
+| Research contributions and blind review | [AI-DISCLOSURE.md](AI-DISCLOSURE.md) |
 | Current evidence | [STATUS.md](STATUS.md) |
 
 The review manuscript remains the primary presentation. The executable Lean and Python supplement can be archived as research software alongside the full manuscript. [Archive preparation](archive/README.md) and the [Zenodo metadata draft](.zenodo.json) are separate from the mathematical paper. No DOI, formal submission, author endorsement, or first-proof determination is claimed. The AI-assisted research nature is disclosed; the sole named author and archive creator is CloudNya, who has confirmed reading the manuscript and accepting responsibility for the research record and public attribution. See the [contribution disclosure](AI-DISCLOSURE.md). Licence and deposit eligibility remain to be confirmed.
