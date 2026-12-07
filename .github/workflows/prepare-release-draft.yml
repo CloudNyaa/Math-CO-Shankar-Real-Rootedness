@@ -1,0 +1,76 @@
+name: Prepare v1.0.0 research release draft
+on:
+  push:
+    branches: ['release/preparation-v1.0.0']
+    paths: ['.github/workflows/prepare-release-draft.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: research-release-draft-v1
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7a0748d113c06073b6dcd1c07523c35c4593b2ac
+          persist-credentials: false
+      - name: Check verified payload and create unpublished draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "7a0748d113c06073b6dcd1c07523c35c4593b2ac"
+          (cd paper && sha256sum -c ../records/attributed-manuscript/SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          inv=json.loads(Path('ARTIFACTS.json').read_text())
+          assert inv['formal_verification']['integrated_main_replay']['status']=='passed'
+          for a in inv['artifacts']:
+              b=Path(a['path']).read_bytes()
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==a['git_blob_sha1'], a['path']
+          PY
+          existing="$(gh release list --limit 100 --json tagName,isDraft,url --jq '.[] | select(.tagName == "v1.0.0")')"
+          if [ -n "$existing" ]; then
+            echo "Existing release or draft; no changes made."
+            printf '%s\n' "$existing"
+            exit 0
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          ## Initial Research Release — v1.0.0
+
+          **Author:** CloudNya
+
+          A mathematical proof and Lean 4 formalization of Conjecture 9.1 in Umesh Shankar's preprint, *Avoiding patterns with three distinct letters in Canon Permutations* ([arXiv:2608.30002v2](https://arxiv.org/abs/2608.30002v2)).
+
+          ### Mathematical results
+
+          - Real-rootedness of the descent polynomial for every positive integer k.
+          - Explicit binomial coefficient formula.
+          - Exactly k distinct negative roots for k ≥ 3.
+          - Strict interlacing with the auxiliary polynomial for k ≥ 6.
+
+          ### Verification and reproducibility
+
+          All 12 principal Lean modules and all 11 audited declarations passed verification on Lean 4.19.0 and Mathlib v4.19.0. The final declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. Native computation is isolated in the optional diagnostics module. Exact Python diagnostics and manuscript compilation passed.
+
+          [Final integrated verification](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47893180993)
+
+          ### Research contributions
+
+          CloudNya directed the research, organized verification and review, read the manuscript, and accepts responsibility as the sole named author and archive creator. ChatGPT developed the proof, designed and executed its verification, and prepared the formalization and manuscript. Gemini conducted a separate-context blind review, as confirmed by CloudNya.
+
+          ### Materials
+
+          Complete manuscript (PDF and LaTeX), Lean formalization, Python diagnostics, pinned dependencies, reproduction instructions, verification records, artifact inventory, contribution statement and citation metadata.
+
+          This research software archive accompanies the mathematical manuscript. It does not claim independent human peer review or definitive historical priority.
+          EOF
+          gh release create v1.0.0 paper/paper.pdf --draft --target main --title "v1.0.0 — A Lean-Verified Proof of Shankar's Conjecture 9.1" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release view v1.0.0 --json isDraft,tagName,targetCommitish,url,assets --jq '{draft:.isDraft,tag:.tagName,target:.targetCommitish,url:.url,assets:[.assets[]|{name,size}]}'
+          test "$(gh release view v1.0.0 --json isDraft --jq .isDraft)" = true
