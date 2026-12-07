@@ -240,8 +240,8 @@ theorem explicitB_large_sign_intervals (k : ℕ) (hk : 6 ≤ k) :
     ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
       (∀ i, r i ∈ (auxH k).roots) ∧
       (∀ a ∈ (auxH k).roots, ∃ i, r i = a) ∧
-      ∀ i : Fin k, (explicitB k).eval ((Fin.snoc r 0) i.castSucc) *
-        (explicitB k).eval ((Fin.snoc r 0) i.succ) < 0 := by
+      ∀ i : Fin k, (explicitB k).eval ((Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.castSucc) *
+        (explicitB k).eval ((Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.succ) < 0 := by
   classical
   have hk0 : 0 < k := by omega
   let H := auxH k
@@ -329,7 +329,7 @@ theorem explicitB_strict_interlacing (k : ℕ) (hk : 6 ≤ k) :
     ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
       (∀ a : ℝ, a ∈ (auxH k).roots ↔ ∃ i, r i = a) ∧
       (∀ i : Fin k, ∃ b : ℝ, b ∈ (explicitB k).roots ∧
-        r i < b ∧ b < (Fin.snoc r 0) i.succ) ∧
+        r i < b ∧ b < (Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.succ) ∧
       (explicitB k).roots.card = k ∧ (explicitB k).roots.Nodup := by
   obtain ⟨r,hm,hn,hmem,hall,hsign⟩ := explicitB_large_sign_intervals k hk
   have h := explicitB_large_exact k hk
