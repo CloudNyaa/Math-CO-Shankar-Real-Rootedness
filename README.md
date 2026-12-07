@@ -34,7 +34,7 @@ CloudNya is the sole named author and archive creator, and has confirmed reading
 
 ## Formal verification and supplementary materials
 
-The extended audit [passed](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169) at source revision `084b664`. It additionally verifies relative-order avoidance, splitting over the reals, and strict interlacing for k >= 6. The optional finite native-computation diagnostic is isolated in `ShankarDiagnostics` and is not a proof dependency.
+The extended audit [passed on the integrated main revision](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47893180993) `300448d`, with all eleven final axiom reports and optional diagnostics checked. See the [final integrated verification record](records/2026-12-08-final-integrated-verification.md). It additionally verifies relative-order avoidance, splitting over the reals, and strict interlacing for k >= 6. The optional finite native-computation diagnostic is isolated in `ShankarDiagnostics` and is not a proof dependency.
 
 The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807) passed all 12 Lean module jobs and the manuscript/diagnostics job. The literal-paper theorem and strengthened conclusions depend only on the standard axioms. The finite diagnostics do not substitute for the proof.
 
