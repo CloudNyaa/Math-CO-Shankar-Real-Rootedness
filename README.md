@@ -4,7 +4,7 @@
 
 *Mathematical research manuscript · 8 December 2026 · Authorship not assigned*
 
-**[Read the complete paper in your browser](paper/README.md)** · [LaTeX source](paper/main.tex) · [Compiled PDF and build records (ZIP)](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606)
+**[Read the complete paper in your browser](paper/README.md)** · [LaTeX source](paper/main.tex) · **[Read the paper (PDF)](paper/paper.pdf)** · [Permanent build evidence](records/standalone-verification/)
 
 ## Abstract
 
@@ -44,6 +44,6 @@ The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-R
 | AI contributions | [AI-DISCLOSURE.md](AI-DISCLOSURE.md) |
 | Current evidence | [STATUS.md](STATUS.md) |
 
-The review manuscript remains the primary presentation. The executable Lean and Python supplement can be archived as research software alongside the full manuscript. [Archive preparation](archive/README.md) is separate from the mathematical paper. No DOI, formal submission, author endorsement, or first-proof determination is claimed. The AI-assisted research nature is disclosed; the final creator attribution, licence and deposit eligibility remain to be confirmed.
+The review manuscript remains the primary presentation. The executable Lean and Python supplement can be archived as research software alongside the full manuscript. [Archive preparation](archive/README.md) and the [Zenodo metadata draft](.zenodo.json) are separate from the mathematical paper. No DOI, formal submission, author endorsement, or first-proof determination is claimed. The AI-assisted research nature is disclosed; the final creator attribution, licence and deposit eligibility remain to be confirmed.
 
-This project was transferred from the [original source revision in CloudNyaa/MATH](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). The paper source and 19 other inventoried scientific files were preserved byte for byte.
+This project was transferred from the [original source revision in CloudNyaa/MATH](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). The paper source and 19 other inventoried scientific files were preserved byte for byte. The checked PDF is permanently tracked in this repository; its SHA-256 and original build logs are preserved alongside it.
