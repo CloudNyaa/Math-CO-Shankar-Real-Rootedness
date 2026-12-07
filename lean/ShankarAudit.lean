@@ -138,7 +138,7 @@ theorem paper_strict_interlacing (k : ℕ) (hk : 6 ≤ k) :
     ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
       (∀ a : ℝ, a ∈ (ShankarRoots.auxH k).roots ↔ ∃ i, r i = a) ∧
       (∀ i : Fin k, ∃ b : ℝ, b ∈ (paperPolynomial k).roots ∧
-        r i < b ∧ b < (Fin.snoc r 0) i.succ) ∧
+        r i < b ∧ b < (Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.succ) ∧
       (paperPolynomial k).roots.card = k ∧ (paperPolynomial k).roots.Nodup := by
   rw [paperPolynomial_eq, ShankarBridge.sourcePolynomial_eq_explicit k (by omega)]
   exact ShankarAnalytic.explicitB_strict_interlacing k hk
