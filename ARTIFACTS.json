@@ -46,8 +46,8 @@
     {
       "path": "lean/ShankarAnalytic.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 20978,
-      "git_blob_sha1": "d09edd3ea107cc5e567a400264ca9a2a5afa19cd",
+      "bytes": 21062,
+      "git_blob_sha1": "1d21b10a2bda5b60c87614732047064295eea53d",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "08cde67c98fd1c14005d6e45620a9651edc61142",
@@ -58,8 +58,8 @@
     {
       "path": "lean/ShankarAudit.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 6379,
-      "git_blob_sha1": "0382dca64a84f03f3046049a62f6dd6048272141",
+      "bytes": 6407,
+      "git_blob_sha1": "d65b7d421d2eb329ff22ce5607006d9ad4afe41e",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "7e85407d6efb0fb97a837217ec180321f6f8aa39",
