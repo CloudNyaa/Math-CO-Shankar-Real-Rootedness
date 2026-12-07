@@ -16,14 +16,14 @@ Target: Umesh Shankar, [arXiv:2608.30002v2](https://arxiv.org/html/2608.30002v2)
 | Lean | [Run 26](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) passed 12/12 modules. Final original and literal-paper theorems, coefficient formula, exact degree and distinct negative roots depend only on propext, Classical.choice and Quot.sound |
 | Priority | Provisional; no earlier matching proof identified, but competing full texts unavailable. See [priority audit](PRIORITY_AUDIT.md) |
 | External review | Pending; no author confirmation or independent kernel replay claimed |
-| Manuscript | Revised review draft; source updated; build evidence for revised source must be inspected before claiming PDF validation |
-| Public release | Research files in GitHub; no project DOI, formal submission or acceptance recorded |
+| Manuscript | Revised source compiled successfully twice in the source repository; [PDF artifact and evidence](records/2026-12-08-independent-archive.md). Visual inspection remains pending |
+| Public release | Independent public repository; all 20 scientific payload blobs match the verified source inventory. No GitHub Release, project DOI, formal submission or acceptance recorded |
 | Authorship / licence | Not assigned; human responsibility, publication eligibility and terms remain for the maintainer |
 
 ## Next actions
 
 1. Obtain competing full texts and seek critical mathematical review, including from the original conjecture's author.
-2. Build and inspect the revised review PDF; confirm metadata and component rights.
+2. Inspect the successfully built revised review PDF; confirm metadata and component rights.
 3. Decide author/creator attribution, licence, and appropriate archive/venue under its actual policies. No release or DOI is implied by this update.
 
 The proof's separate strict-interlacing observation is in the analytic manuscript, not exported as a dedicated formal theorem. Earlier CI attempts are preserved in [CI history](records/2026-12-07-ci-history.md) and the original theorem replay record, not as current pending proof obligations. See [review questions](REVIEW.md) and [reproduction commands](REPRODUCE.md).
