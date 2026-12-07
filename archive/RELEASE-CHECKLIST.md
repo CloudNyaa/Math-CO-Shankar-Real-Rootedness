@@ -6,16 +6,17 @@ This is a release-preparation checklist, not a published release or DOI.
 
 - [x] Complete mathematical manuscript with abstract, theorem statements, proofs and bibliography.
 - [x] Canonical TeX source, GitHub-readable manuscript and attribution to the conjecture's original author.
-- [x] All 20 inventoried scientific source files checked against their original Git blob IDs.
+- [x] All 19 non-manuscript scientific source files checked against their original Git blob IDs; the manuscript attribution revision is recorded separately in ARTIFACTS.json.
 - [x] All 12 Lean jobs and the manuscript/finite diagnostics job passed in the independent repository: [run 47880274807](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807).
 - [x] AI contribution and limitations disclosed; independent review and historical priority remain open.
-- [x] Exact compiled PDF and verification evidence are tracked in commit `0bd0472d3c05248b207128ad8136399a59fff922`. Source artifact: 16085144606; expected paper SHA-256: 2ade64da0af540d11c5405d876fe7711f6ac36539198163f7417d2211fb2c038.
+- [x] Original unassigned manuscript PDF and verification evidence preserved at commit `0bd0472d3c05248b207128ad8136399a59fff922`.
+- [ ] Rebuild and verify the attributed CloudNya PDF before release.
 
 ## Deposit metadata and release
 
 - [x] Root .zenodo.json draft: resource type Software; manuscript title; abstract, keywords, proposed version, language and related work.
 - [x] Citation File Format template with original preprint reference.
-- [ ] Maintainer confirms the actual public creator identity, attribution and accountability; complete creators and CFF authors. Do not conflate archive creator and mathematical manuscript authorship.
+- [x] Public attribution and software archive creator: CloudNya, as directed by the maintainer. Root metadata and CITATION.cff completed for the name. The contribution disclosure distinguishes research direction from AI-generated mathematics.
 - [ ] Maintainer chooses applicable licence(s) and confirms rights; update .zenodo.json and citation metadata accordingly. No default licence assumed.
 - [ ] Confirm Zenodo policy eligibility for this AI-assisted research methodology. No assertion of acceptance.
 - [ ] Create a fixed GitHub release or equivalent manually uploaded research software deposit, verify that the PDF and all source files are included, then publish.
