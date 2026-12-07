@@ -97,4 +97,56 @@ theorem paper_degree (k : ℕ) (hk : 2 ≤ k) : (paperPolynomial k).natDegree = 
 #print axioms ShankarAudit.paper_simple_negative
 #print axioms ShankarAudit.paper_degree
 
+/-- The literal three-letter encoding is exactly relative order 231. -/
+theorem pattern231_iff_order (a b c : Letter) :
+    (a = 1 ∧ b = 2 ∧ c = 0) ↔ c < a ∧ a < b := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+
+theorem avoids231_iff_order {n : ℕ} (w : Fin n → Letter) :
+    Avoids231 w ↔
+      ∀ i j l : Fin n, i < j → j < l → ¬ (w l < w i ∧ w i < w j) := by
+  simp only [Avoids231, pattern231_iff_order]
+
+/-- The equivalence requires a nonzero polynomial: the zero polynomial
+splits by convention but has every complex number as a zero. -/
+theorem realRooted_iff_splits (p : ℝ[X]) (hp : p ≠ 0) :
+    RealRooted p ↔ p.Splits (RingHom.id ℝ) := by
+  constructor
+  · intro h
+    apply Polynomial.splits_id_of_splits Complex.ofRealHom
+      (IsAlgClosed.splits_codomain p)
+    intro a ha
+    have hmap : p.map Complex.ofRealHom ≠ 0 :=
+      (Polynomial.map_ne_zero_iff Complex.ofReal_injective).mpr hp
+    have him := h a ((Polynomial.mem_roots hmap).mp ha)
+    refine ⟨a.re, ?_⟩
+    apply Complex.ext
+    · rfl
+    · exact him.symm
+  · intro h
+    exact ShankarRoots.all_complex_roots_real p hp
+      (Polynomial.splits_iff_card_roots.mp h)
+
+theorem paper_splits (k : ℕ) (hk : 0 < k) :
+    (paperPolynomial k).Splits (RingHom.id ℝ) := by
+  have hp : paperPolynomial k ≠ 0 := by
+    rw [paperPolynomial_eq, ShankarBridge.sourcePolynomial_eq_explicit k hk]
+    exact ShankarAnalytic.explicitB_ne_zero k
+  exact (realRooted_iff_splits (paperPolynomial k) hp).mp (paper_conjecture k hk)
+
+theorem paper_strict_interlacing (k : ℕ) (hk : 6 ≤ k) :
+    ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
+      (∀ a : ℝ, a ∈ (ShankarCoefficients.auxH k).roots ↔ ∃ i, r i = a) ∧
+      (∀ i : Fin k, ∃ b : ℝ, b ∈ (paperPolynomial k).roots ∧
+        r i < b ∧ b < (Fin.snoc r 0) i.succ) ∧
+      (paperPolynomial k).roots.card = k ∧ (paperPolynomial k).roots.Nodup := by
+  rw [paperPolynomial_eq, ShankarBridge.sourcePolynomial_eq_explicit k (by omega)]
+  exact ShankarAnalytic.explicitB_strict_interlacing k hk
+
+#print axioms ShankarAudit.pattern231_iff_order
+#print axioms ShankarAudit.avoids231_iff_order
+#print axioms ShankarAudit.realRooted_iff_splits
+#print axioms ShankarAudit.paper_splits
+#print axioms ShankarAudit.paper_strict_interlacing
+
 end ShankarAudit
