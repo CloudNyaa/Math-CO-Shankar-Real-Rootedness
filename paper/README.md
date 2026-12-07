@@ -4,9 +4,9 @@
 
 *Review draft — authorship not assigned · 8 December 2026*
 
-[Canonical LaTeX source](main.tex) · [Compiled PDF and build evidence (ZIP)](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606) · [Repository](../README.md)
+[Canonical LaTeX source](main.tex) · **[Typeset PDF](paper.pdf)** · [Build evidence](../records/standalone-verification/) · [Repository](../README.md)
 
-> This is a browser-readable rendering of the review manuscript. The canonical mathematical source is `main.tex`; see the linked PDF for typeset equations and numbering. The GitHub Actions artifact has limited retention.
+> This is a browser-readable rendering of the review manuscript. The canonical mathematical source is `main.tex`; see the linked PDF for typeset equations and numbering. The exact compiled PDF is preserved in this repository.
 
 ## Abstract
 
