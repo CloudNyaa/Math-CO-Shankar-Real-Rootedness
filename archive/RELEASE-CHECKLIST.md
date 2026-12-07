@@ -8,9 +8,10 @@ This is a release-preparation checklist, not a published release or DOI.
 - [x] Canonical TeX source, GitHub-readable manuscript and attribution to the conjecture's original author.
 - [x] All 19 non-manuscript scientific source files checked against their original Git blob IDs; the manuscript attribution revision is recorded separately in ARTIFACTS.json.
 - [x] All 12 Lean jobs and the manuscript/finite diagnostics job passed in the independent repository: [run 47880274807](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807).
-- [x] AI contribution and limitations disclosed; independent review and historical priority remain open.
+- [x] ChatGPT verification design and execution, and CloudNya-confirmed separate-context Gemini blind review, disclosed. Independent human review and historical priority remain open.
 - [x] Original unassigned manuscript PDF and verification evidence preserved at commit `0bd0472d3c05248b207128ad8136399a59fff922`.
-- [x] Rebuilt and verified the CloudNya PDF: commit `b525715039a5cd0fb001c096f75e95055a0959be`; [build and checksum](../records/attributed-manuscript/). English-text scan and scientific source integrity checks passed.
+- [x] Earlier attribution-only manuscript build and verification: commit `b525715039a5cd0fb001c096f75e95055a0959be`; [build and checksum](../records/attributed-manuscript/). English-text scan and scientific source integrity checks passed for that revision.
+- [ ] Rebuild the manuscript PDF with the updated three-party research contribution statement.
 
 ## Deposit metadata and release
 
