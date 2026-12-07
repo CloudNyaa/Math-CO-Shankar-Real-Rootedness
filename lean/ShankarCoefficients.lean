@@ -4,8 +4,8 @@ import ShankarRoots
 # The manuscript's explicit polynomial and its differential identities
 
 The explicit coefficient polynomial is deliberately not substituted for
-Shankar.sourcePolynomial. The all-k combinatorial coefficient identity
-connecting these objects is a separate obligation.
+Shankar.sourcePolynomial. The all-k combinatorial coefficient identity connecting these objects is
+proved in ShankarBridge; ShankarAudit exports the paper-level formula.
 -/
 noncomputable section
 namespace ShankarCoefficients
