@@ -35,10 +35,11 @@ jobs:
               b=Path(a['path']).read_bytes()
               assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==a['git_blob_sha1'], a['path']
           PY
-          existing="$(gh release list --limit 100 --json tagName,isDraft,url --jq '.[] | select(.tagName == "v1.0.0")')"
+          existing="$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == "v1.0.0")')"
           if [ -n "$existing" ]; then
             echo "Existing release or draft; no changes made."
             printf '%s\n' "$existing"
+            gh release view v1.0.0 --json isDraft,tagName,targetCommitish,url,assets
             exit 0
           fi
           cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
