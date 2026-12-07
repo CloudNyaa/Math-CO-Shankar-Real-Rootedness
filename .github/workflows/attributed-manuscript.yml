@@ -1,0 +1,80 @@
+name: Build attributed English research manuscript
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/main.tex'
+permissions:
+  contents: write
+concurrency:
+  group: attributed-manuscript
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+      - name: Validate English project files and scientific source hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,subprocess
+          inv=json.loads(pathlib.Path('ARTIFACTS.json').read_text())
+          for a in inv['artifacts']:
+              p=pathlib.Path(a['path'])
+              b=p.read_bytes()
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==a['git_blob_sha1'], str(p)
+          assert json.loads(pathlib.Path('.zenodo.json').read_text())['creators']==[{'name':'CloudNya'}]
+          assert '\\author{CloudNya}' in pathlib.Path('paper/main.tex').read_text()
+          files=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          problems=[]
+          for name in files:
+              if not name:
+                  continue
+              p=pathlib.Path(name)
+              if p.suffix.lower() not in {'.md','.tex','.json','.yml','.yaml','.cff','.py','.lean','.toml','.txt','.example'}:
+                  continue
+              try:
+                  t=p.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              for i,line in enumerate(t.splitlines(),1):
+                  if re.search(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]',line):
+                      problems.append((name,i,line[:120]))
+          print('CJK text audit:', problems)
+          assert not problems, problems
+          print('All inventoried scientific files and English text checks passed.')
+          PY
+      - name: Build and preserve attributed manuscript
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cloudnya-paper"
+          mkdir -p "$out"
+          cd paper
+          pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex > "$out/build-first.txt"
+          pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex > "$out/build-second.txt"
+          pdftotext main.pdf "$out/paper.txt"
+          grep -F 'CloudNya' "$out/paper.txt"
+          cp main.pdf paper.pdf
+          cd ..
+          dest=records/attributed-manuscript
+          mkdir -p "$dest"
+          cp "$out/build-first.txt" "$out/build-second.txt" "$dest/"
+          git rev-parse HEAD > "$dest/source-commit.txt"
+          (cd paper && sha256sum paper.pdf) > "$dest/SHA256SUMS"
+          pdfinfo paper/paper.pdf > "$dest/pdfinfo.txt"
+          grep -F 'CloudNya' "$out/paper.txt" > "$dest/attribution-check.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/paper.pdf "$dest/"
+          if ! git diff --cached --quiet; then
+            git commit -m "Build and preserve CloudNya attributed mathematical manuscript"
+            git push origin HEAD:main
+          fi
