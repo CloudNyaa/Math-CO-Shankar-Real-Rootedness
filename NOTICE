@@ -1,0 +1,29 @@
+Real-rootedness of a descent polynomial of restricted lattice words:
+A proof of Shankar's Conjecture 9.1
+
+Research attribution and archive creator: CloudNya (2026).
+
+This research package, including its manuscript, formalization and
+verification programs, is made available under the Apache License,
+Version 2.0, to the extent that CloudNya holds or is authorized to
+license the applicable rights. See LICENSE. This notice does not
+assert exclusive rights over mathematical facts, ideas or results,
+or copyright in material not protected by applicable law.
+
+Prior work:
+Umesh Shankar, Avoiding patterns with three distinct letters in Canon
+Permutations, arXiv:2608.30002v2 (2026).
+https://arxiv.org/abs/2608.30002v2
+The original conjecture, characterization and earlier enumeration
+are credited in the manuscript. This licence does not relicense
+Shankar's original paper or any third-party materials.
+
+Research contributions:
+CloudNya directed the research and accepts responsibility as the sole
+named author and archive creator. OpenAI ChatGPT developed the proof,
+designed and executed verification, and prepared the formalization and
+manuscript. Google Gemini performed a separate-context blind review,
+as confirmed by CloudNya. See AI-DISCLOSURE.md.
+
+The external Lean 4 and Mathlib dependencies retain their own licences
+and notices. This project does not imply their endorsement.
