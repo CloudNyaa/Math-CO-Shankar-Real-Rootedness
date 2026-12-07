@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: CloudNya
 version: 1.0.0
+license: Apache-2.0
 repository-code: "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness"
 abstract: "Lean 4 formalization, mathematical manuscript and exact computational diagnostics for Shankar's Conjecture 9.1. CloudNya directed the research and accepts responsibility as sole named author. ChatGPT developed the proof and designed and executed its verification. CloudNya confirms a separate-context Gemini blind review. See AI-DISCLOSURE.md."
 keywords:
