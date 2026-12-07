@@ -1,3 +1,3 @@
 CloudNya
-Review status. OpenAI ChatGPT generated the mathematical argument, manuscript, computation and Lean formalization within an AI-assisted research project directed by CloudNya,
-the research maintainer. The principal results have passed Lean 4.19.0 verification. Independent expert review and historical priority remain unresolved. CloudNya is the designated
+formalization and computational diagnostics. CloudNya organized the research, read the
+manuscript and accepts responsibility as its sole named author. CloudNya also confirms a
