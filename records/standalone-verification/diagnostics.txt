@@ -1,0 +1,29 @@
+Direct enumeration (k=1..6), DP and coefficient identities (k=1..40): PASS
+k=1: constant; k=2: (1+x)^2
+k  signs at -infinity  signs at 0  V(-infinity)-V(0)
+ 3 -+-+               ++++         3
+ 4 +-+-+              +++++        4
+ 5 -+-+-+             ++++++       5
+ 6 +-+-+-+            +++++++      6
+ 7 -+-+-+-+           ++++++++     7
+ 8 +-+-+-+-+          +++++++++    8
+ 9 -+-+-+-+-+         ++++++++++   9
+10 +-+-+-+-+-+        +++++++++++  10
+11 -+-+-+-+-+-+       ++++++++++++ 11
+All finite exceptional cases certified by exact rational arithmetic.
+Direct legal-prefix DP and total counts, k=1..40: PASS
+k=1,2: PASS
+k= 3: 3 distinct negative roots certified; j=[0, 8, 11, 21]
+k= 4: 4 distinct negative roots certified; j=[0, 5, 7, 14, 22]
+k= 5: 5 distinct negative roots certified; j=[0, 3, 5, 10, 17, 24]
+k= 6: 6 distinct negative roots certified; j=[0, 2, 4, 7, 13, 18, 24]
+k= 7: 7 distinct negative roots certified; j=[0, 2, 3, 6, 10, 15, 20, 25]
+k= 8: 8 distinct negative roots certified; j=[0, 2, 3, 5, 8, 12, 16, 21, 25]
+k= 9: 9 distinct negative roots certified; j=[0, 1, 2, 4, 6, 10, 13, 17, 21, 26]
+k=10: 10 distinct negative roots certified; j=[0, 1, 2, 3, 5, 8, 11, 15, 18, 22, 26]
+k=11: 11 distinct negative roots certified; j=[0, 1, 2, 3, 5, 7, 10, 13, 16, 19, 23, 26]
+All finite cases certified by exact integer signs.
+Manuscript rational evaluations k=3: PASS
+Manuscript rational evaluations k=4: PASS
+Manuscript rational evaluations k=5: PASS
+All computational checks passed. This is not a Lean proof.
