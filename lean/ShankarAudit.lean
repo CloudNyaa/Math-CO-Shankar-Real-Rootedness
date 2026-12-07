@@ -136,7 +136,7 @@ theorem paper_splits (k : ℕ) (hk : 0 < k) :
 
 theorem paper_strict_interlacing (k : ℕ) (hk : 6 ≤ k) :
     ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
-      (∀ a : ℝ, a ∈ (ShankarCoefficients.auxH k).roots ↔ ∃ i, r i = a) ∧
+      (∀ a : ℝ, a ∈ (ShankarRoots.auxH k).roots ↔ ∃ i, r i = a) ∧
       (∀ i : Fin k, ∃ b : ℝ, b ∈ (paperPolynomial k).roots ∧
         r i < b ∧ b < (Fin.snoc r 0) i.succ) ∧
       (paperPolynomial k).roots.card = k ∧ (paperPolynomial k).roots.Nodup := by
