@@ -2,7 +2,7 @@
 
 ### A proof of Shankar's Conjecture 9.1
 
-*Review draft — authorship not assigned · 8 December 2026*
+*Review draft — CloudNya · 8 December 2026*
 
 [Canonical LaTeX source](main.tex) · **[Typeset PDF](paper.pdf)** · [Build evidence](../records/standalone-verification/) · [Repository](../README.md)
 
@@ -12,7 +12,7 @@
 
 We give an elementary proof of Conjecture 9.1 in Shankar's preprint on pattern avoidance in canon permutations. A binomial coefficient formula for the descent distribution is obtained by a reflection argument. A differential identity with an auxiliary polynomial, whose zeros are controlled by Rolle's theorem, then proves real-rootedness. For $k\geq3$ the zeros are simple and negative. Only three nontrivial small cases require direct rational evaluations; no computer-assisted root counting is needed. The original conjecture, coefficient formula, and simple negative root count are formalized in Lean 4.
 
-**Review status.** OpenAI ChatGPT generated the mathematical argument, manuscript, computation and Lean formalization within an AI-assisted research project directed by the repository maintainer. The principal results have passed Lean 4.19.0 verification. Independent expert review and historical priority remain unresolved. Authorship is not yet assigned; this is a review manuscript rather than a formal submission.
+**Review status.** OpenAI ChatGPT generated the mathematical argument, manuscript, computation and Lean formalization within an AI-assisted research project directed by CloudNya, the research maintainer. The principal results have passed Lean 4.19.0 verification. Independent expert review and historical priority remain unresolved. CloudNya is the designated research attribution; the proof is not represented as an independent human derivation. This is a research manuscript rather than a formal submission.
 
 ## Statement and coefficient formula
 For an integer $k\geq1$, let $\mathcal W_k$ consist of words with $k$ copies each of $1,2,3$, such that every prefix has at least as many $1$'s as $2$'s and at least as many $2$'s as $3$'s, and every $1$ precedes every $3$. Define $\operatorname{des}(w)=\#\{i:w_i>w_{i+1}\}$ and
