@@ -2,8 +2,12 @@
   "title": "Real-rootedness of a descent polynomial of restricted lattice words: A proof of Shankar's Conjecture 9.1",
   "upload_type": "software",
   "version": "1.0.0",
-  "description": "<p>Companion research software and complete mathematical manuscript: a Lean 4 formalization of Umesh Shankar's Conjecture 9.1 (arXiv:2608.30002v2), its explicit descent-coefficient formula, and distinct negative roots for k ≥ 3. The archived material includes the analytic proof, exact computational diagnostics, pinned dependencies, and verification records. All 12 Lean module jobs and the manuscript/diagnostics job passed standalone CI run 47880274807. The principal theorems depend only on propext, Classical.choice, and Quot.sound.</p><p>Research method: an experiment in autonomous AI-assisted mathematical research directed by the repository maintainer. ChatGPT generated the mathematical argument, manuscript, formalization and diagnostic programs. The Lean checks and computational runs were actually executed. See AI-DISCLOSURE.md. The conjecture and earlier unrefined enumeration are credited to Shankar. Independent mathematical review and definitive priority are not claimed.</p>",
-  "creators": [],
+  "description": "<p>Companion research software and complete mathematical manuscript: a Lean 4 formalization of Umesh Shankar's Conjecture 9.1 (arXiv:2608.30002v2), its explicit descent-coefficient formula, and distinct negative roots for k ≥ 3. The archived material includes the analytic proof, exact computational diagnostics, pinned dependencies, and verification records. All 12 Lean module jobs and the manuscript/diagnostics job passed standalone CI run 47880274807. The principal theorems depend only on propext, Classical.choice, and Quot.sound.</p><p>Research method: an experiment in autonomous AI-assisted mathematical research directed by CloudNya (the research maintainer). ChatGPT generated the mathematical argument, manuscript, formalization and diagnostic programs. The Lean checks and computational runs were actually executed. See AI-DISCLOSURE.md. The conjecture and earlier unrefined enumeration are credited to Shankar. Independent mathematical review and definitive priority are not claimed.</p>",
+  "creators": [
+    {
+      "name": "CloudNya"
+    }
+  ],
   "access_right": "open",
   "keywords": [
     "combinatorics",
