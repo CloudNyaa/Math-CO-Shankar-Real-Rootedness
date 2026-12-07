@@ -15,9 +15,10 @@ Target: Umesh Shankar, [arXiv:2608.30002v2](https://arxiv.org/html/2608.30002v2)
 | Finite checks | Earlier enumeration/DP/Sturm diagnostics passed. New direct multiset enumeration and literal pattern tests passed for k=1..5, including exact rational signs |
 | Lean | [Original run 26](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) and [standalone run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807) passed all 12 module checks. Final original and literal-paper theorems, coefficient formula, exact degree and distinct negative roots depend only on propext, Classical.choice and Quot.sound |
 | Priority | Provisional; no earlier matching proof identified, but competing full texts unavailable. See [priority audit](PRIORITY_AUDIT.md) |
-| External review | Pending; no author confirmation or independent kernel replay claimed |
-| Manuscript | Revised source compiled successfully in the standalone repository; [attributed PDF](paper/paper.pdf) and [permanent build logs](records/attributed-manuscript/). The original five-page manuscript was visually inspected for gross layout defects; the attribution-only rebuild passed the source-integrity and English text checks, and extracted PDF text confirms CloudNya. [Browser-readable paper](paper/README.md) added; mathematical content unchanged |
-| Public release | Independent public repository; all 20 scientific payload blobs match the verified source inventory. No GitHub Release, project DOI, formal submission or acceptance recorded |
+| Separate-context AI review | CloudNya confirms a completed blind review by Google Gemini without access to the preceding ChatGPT research conversation; detailed review record and exact reviewed revision not supplied | 
+| Independent human review | Pending; no original-author confirmation or independent kernel replay claimed |
+| Manuscript | Revised source compiled successfully in the standalone repository; [attributed PDF](paper/paper.pdf) and [permanent build logs](records/attributed-manuscript/). The original five-page manuscript was visually inspected for gross layout defects; the earlier attribution-only rebuild passed the source-integrity and English text checks, and extracted PDF text confirms CloudNya. [Browser-readable paper](paper/README.md) added; mathematical content unchanged |
+| Public release | Independent public repository; all 19 non-manuscript scientific payload blobs match the original verified source inventory; manuscript contribution wording revised only. No GitHub Release, project DOI, formal submission or acceptance recorded |
 | Attribution / licence | CloudNya (public research name); licence and deposit eligibility remain to be confirmed |
 
 ## Next actions
