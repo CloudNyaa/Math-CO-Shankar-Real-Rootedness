@@ -1,0 +1,118 @@
+name: Standalone research verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - 'paper/**'
+      - 'tools/**'
+      - '.github/workflows/shankar-lean.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shankar-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check Shankar research modules - ${{ matrix.module }}
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [ShankarWords, ShankarRoots, ShankarReflection, ShankarCoefficients, ShankarAnalytic, ShankarBallotEnds, ShankarConvolution, ShankarGaps, ShankarHalves, ShankarRunCoordinates, ShankarBridge, ShankarAudit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Check research module
+        working-directory: lean
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shankar-lean"
+          git rev-parse HEAD > "$RUNNER_TEMP/shankar-lean/commit.txt"
+          lean --version > "$RUNNER_TEMP/shankar-lean/environment.txt"
+          lake exe cache get
+          if [ "$MODULE" = ShankarCoefficients ]; then lake build ShankarRoots; fi
+          if [ "$MODULE" = ShankarAnalytic ]; then lake build ShankarCoefficients; fi
+          if [ "$MODULE" = ShankarBallotEnds ]; then lake build ShankarReflection; fi
+          if [ "$MODULE" = ShankarConvolution ]; then lake build ShankarCoefficients ShankarBallotEnds; fi
+          if [ "$MODULE" = ShankarGaps ]; then lake build ShankarWords; fi
+          if [ "$MODULE" = ShankarHalves ]; then lake build ShankarGaps; fi
+          if [ "$MODULE" = ShankarRunCoordinates ]; then lake build ShankarHalves ShankarBallotEnds; fi
+          if [ "$MODULE" = ShankarBridge ]; then lake build ShankarRunCoordinates ShankarConvolution ShankarAnalytic; fi
+          if [ "$MODULE" = ShankarAudit ]; then lake build ShankarBridge; fi
+          lake env lean -DwarningAsError=true "$PWD/$MODULE.lean" 2>&1 | tee "$RUNNER_TEMP/shankar-lean/$MODULE.txt"
+          if grep -Fq 'sorryAx' "$RUNNER_TEMP/shankar-lean/$MODULE.txt"; then exit 1; fi
+          printf '%s\n' 'Checked module; inspect final original theorem and audit axiom outputs for full proof scope.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve check evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shankar-lean-${{ matrix.module }}-${{ github.sha }}
+          path: ${{ runner.temp }}/shankar-lean/
+          if-no-files-found: warn
+
+  manuscript-and-diagnostics:
+    name: Build review manuscript and run exact finite diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify scientific payload against source inventory
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          for item in json.loads(Path('ARTIFACTS.json').read_text())['artifacts']:
+              p = Path(item['path'])
+              b = p.read_bytes()
+              got = hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+              assert got == item['git_blob_sha1'], (str(p), got, item['git_blob_sha1'])
+              print(p, got)
+          PY
+      - name: Run finite diagnostics
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shankar-review"
+          python3 tools/verify.py | tee "$RUNNER_TEMP/shankar-review/diagnostics.txt"
+          python3 tools/verify_literal_231.py | tee "$RUNNER_TEMP/shankar-review/literal-231.txt"
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+      - name: Compile review manuscript
+        working-directory: paper
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/shankar-review"
+          git rev-parse HEAD > "$out/source-commit.txt"
+          pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex > "$out/build-first.txt"
+          pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex > "$out/build-second.txt"
+          cp main.pdf "$out/paper.pdf"
+          (cd "$out" && sha256sum paper.pdf > SHA256SUMS)
+      - name: Preserve manuscript and verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shankar-review-${{ github.sha }}
+          path: ${{ runner.temp }}/shankar-review/
+          if-no-files-found: warn
+          retention-days: 30
