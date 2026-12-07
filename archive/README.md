@@ -12,7 +12,7 @@ The repository is presented as a mathematical research manuscript. Its accompany
 - Licence: confirm rights for the code and manuscript before selecting a licence.
 - DOI: not assigned.
 
-The [Zenodo metadata template](zenodo.json.example) is intentionally inactive, with no invented creator or licence. After these choices are confirmed, copy the completed JSON to the repository root as `.zenodo.json`. For GitHub archiving it takes precedence over `CITATION.cff`; see [official documentation](https://help.zenodo.org/docs/github/describe-software/zenodo-json/). Keep the paper-first repository presentation.
+The [root Zenodo metadata](../.zenodo.json) is an intentionally incomplete deposit draft: `creators` is empty and the licence is not chosen. Complete these mandatory fields before creating any release or deposit. The [citation template](CITATION.cff.example) likewise requires creator confirmation before it can become `CITATION.cff`. The earlier [example](zenodo.json.example) is historical. For GitHub archiving it takes precedence over `CITATION.cff`; see [official documentation](https://help.zenodo.org/docs/github/describe-software/zenodo-json/). Keep the paper-first repository presentation.
 
 ## Eligibility and responsibility
 
@@ -20,7 +20,7 @@ Read [Zenodo's generative AI policy](https://support.zenodo.org/help/en-gb/13-po
 
 ## Freeze and deposit
 
-1. Keep the complete paper, TeX source, Lean modules, lockfile, scripts and verification evidence together. Include the compiled PDF itself in the deposit; an expiring Actions link is not archival evidence. The [verified PDF ZIP](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606) contains the PDF, checksums and build logs.
+1. Keep the complete paper, TeX source, Lean modules, lockfile, scripts and verification evidence together. Include the compiled PDF itself in the deposit; an expiring Actions link is not archival evidence. The archival PDF is intended at `paper/paper.pdf`, with the original CI build evidence under `records/standalone-verification/`. The [verified PDF ZIP](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606) is the source of these exact bytes. See [release checklist](RELEASE-CHECKLIST.md).
 2. Confirm creators, licence, disclosure, scope and acceptance under Zenodo's policy.
 3. Either deposit the complete research package manually as Software, or [enable this repository](https://help.zenodo.org/docs/github/enable-repository/) in Zenodo and create a versioned GitHub release with completed metadata. Confirm the archived files actually include the manuscript PDF, or include it by manual deposit. Avoid depositing the same object twice.
 4. If manually depositing, use [Reserve a DOI](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) if needed, and publish only once the record is ready. A reserved but unpublished DOI is not equivalent to an archived public record.
