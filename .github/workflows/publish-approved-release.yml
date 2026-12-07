@@ -1,0 +1,71 @@
+name: Publish approved research release v1.0.0
+on:
+  push:
+    branches: ['release/preparation-v1.0.0']
+    paths: ['.github/workflows/publish-approved-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: research-release-draft-v1
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a5ba96856f13e660eaf325f8b62f071e39f33c5c
+          persist-credentials: false
+      - name: Check licensed release package, then publish approved draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_REV: a5ba96856f13e660eaf325f8b62f071e39f33c5c
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_REV"
+          test "$(git hash-object LICENSE)" = "137069b823873b8bcf42979bcf8e9371052d26a2"
+          test "$(git hash-object paper/paper.pdf)" = "3cd25a544e9d2416ff95829762c8acc267f794a9"
+          (cd paper && sha256sum -c ../records/attributed-manuscript/SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          m=json.loads(Path('.zenodo.json').read_text())
+          assert m['license']=='apache-2.0' and m['upload_type']=='software'
+          assert m['creators']==[{'name':'CloudNya'}] and m['version']=='1.0.0'
+          assert 'license: Apache-2.0' in Path('CITATION.cff').read_text()
+          assert Path('NOTICE').is_file()
+          inv=json.loads(Path('ARTIFACTS.json').read_text())
+          assert inv['formal_verification']['integrated_main_replay']['status']=='passed'
+          for a in inv['artifacts']:
+              b=Path(a['path']).read_bytes()
+              assert len(b)==a['bytes'], a['path']
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==a['git_blob_sha1'], a['path']
+          print('Approved license, creator, resource type and all 21 scientific source hashes match.')
+          PY
+          gh release view v1.0.0 --json isDraft,tagName,targetCommitish,url,assets,body > "$RUNNER_TEMP/release.json"
+          if [ "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" = false ]; then
+            test "$(gh api "repos/$GH_REPO/commits/v1.0.0" --jq .sha)" = "$RELEASE_REV"
+            echo "Release already published at the approved commit; no changes made."
+            gh release view v1.0.0 --json isDraft,tagName,targetCommitish,url,assets,publishedAt
+            exit 0
+          fi
+          test "$(jq -r .tagName "$RUNNER_TEMP/release.json")" = v1.0.0
+          test "$(jq -r '[.assets[] | select(.name=="paper.pdf" and .size==220299)] | length' "$RUNNER_TEMP/release.json")" = 1
+          mkdir -p "$RUNNER_TEMP/release-asset"
+          gh release download v1.0.0 --pattern paper.pdf --dir "$RUNNER_TEMP/release-asset"
+          cmp paper/paper.pdf "$RUNNER_TEMP/release-asset/paper.pdf"
+          jq -r .body "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/release-notes.md"
+          printf '\n### License\n\nApache-2.0, to the extent of applicable rights held or authorized by CloudNya. See LICENSE and NOTICE.\n' >> "$RUNNER_TEMP/release-notes.md"
+          gh release edit v1.0.0 --target "$RELEASE_REV" --notes-file "$RUNNER_TEMP/release-notes.md"
+          test "$(gh release view v1.0.0 --json isDraft --jq .isDraft)" = true
+          test "$(gh release view v1.0.0 --json targetCommitish --jq .targetCommitish)" = "$RELEASE_REV"
+          if gh api "repos/$GH_REPO/commits/v1.0.0" --jq .sha > "$RUNNER_TEMP/existing-tag-sha" 2>/dev/null; then
+            test "$(cat "$RUNNER_TEMP/existing-tag-sha")" = "$RELEASE_REV"
+          fi
+          gh release edit v1.0.0 --draft=false --latest
+          test "$(gh release view v1.0.0 --json isDraft --jq .isDraft)" = false
+          test "$(gh api "repos/$GH_REPO/commits/v1.0.0" --jq .sha)" = "$RELEASE_REV"
+          gh release view v1.0.0 --json isDraft,tagName,targetCommitish,url,assets,publishedAt,isLatest
+          echo "Verified published release at approved source revision $RELEASE_REV"
