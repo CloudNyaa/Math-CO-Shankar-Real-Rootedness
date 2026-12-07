@@ -17,6 +17,10 @@ Verified source: `d6f6abe032ad31a4120049ad36227cd5927ce239`. [Full CI replay](ht
 | ShankarBridge | Original coefficient equality and unconditional conjecture |
 | ShankarAudit | Literal 231 avoidance, statement equivalence, exact degree and distinct negative roots |
 
+The extended audit [passed](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169) at revision `084b664a1cba38991180595bd66dde626311e6b3`. In addition to the original results, it exports relative-order avoidance, the nonzero-polynomial real-rootedness/splitting equivalence, real splitting of the paper polynomial, and strict interlacing for k >= 6.
+
+The optional `ShankarDiagnostics` module contains the finite native-computation check; no proof module imports it.
+
 ## Replay
 
 From this directory, retain lean-toolchain and lake-manifest.json:
@@ -37,6 +41,11 @@ Expected audit output:
 'ShankarAudit.paper_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShankarAudit.paper_simple_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShankarAudit.paper_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShankarAudit.pattern231_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShankarAudit.avoids231_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShankarAudit.realRooted_iff_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShankarAudit.paper_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShankarAudit.paper_strict_interlacing' depends on axioms: [propext, Classical.choice, Quot.sound]
 ~~~
 
-No sorryAx, no Lean.ofReduceBool in the final theorems. The separate finite smallTables diagnostic uses native_decide. No independently implemented kernel replay is claimed. See [status](../STATUS.md) for review and publication limits.
+No sorryAx, no Lean.ofReduceBool in the final theorems. The isolated finite smallTables diagnostic uses native_decide and may depend on Lean.ofReduceBool; that diagnostic is outside the proof dependency tree. No independently implemented kernel replay is claimed. See [status](../STATUS.md) for review and publication limits.
