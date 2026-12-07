@@ -18,12 +18,12 @@ Target: Umesh Shankar, [arXiv:2608.30002v2](https://arxiv.org/html/2608.30002v2)
 | External review | Pending; no author confirmation or independent kernel replay claimed |
 | Manuscript | Revised source compiled successfully in the standalone repository; [five-page PDF](paper/paper.pdf) and [permanent build logs](records/standalone-verification/). Checksum confirmed and all five pages visually inspected for gross layout defects. [Browser-readable paper](paper/README.md) added; canonical TeX unchanged |
 | Public release | Independent public repository; all 20 scientific payload blobs match the verified source inventory. No GitHub Release, project DOI, formal submission or acceptance recorded |
-| Authorship / licence | Not assigned; human responsibility, publication eligibility and terms remain for the maintainer |
+| Attribution / licence | CloudNya (public research name); licence and deposit eligibility remain to be confirmed |
 
 ## Next actions
 
 1. Obtain competing full texts and seek critical mathematical review, including from the original conjecture's author.
-2. Confirm attribution, metadata and component rights. The exact manuscript PDF and build evidence are now tracked.
-3. Confirm deposit eligibility under Zenodo's generative AI policy, creators and licence. See [separate software archive preparation](archive/README.md). No release or DOI is implied by this update.
+2. Confirm remaining metadata and component rights. The exact manuscript PDF and build evidence are now tracked.
+3. Confirm deposit eligibility under Zenodo's generative AI policy, and licence. See [separate software archive preparation](archive/README.md). No release or DOI is implied by this update.
 
 The proof's separate strict-interlacing observation is in the analytic manuscript, not exported as a dedicated formal theorem. Earlier CI attempts are preserved in [CI history](records/2026-12-07-ci-history.md) and the original theorem replay record, not as current pending proof obligations. See [review questions](REVIEW.md) and [reproduction commands](REPRODUCE.md).
