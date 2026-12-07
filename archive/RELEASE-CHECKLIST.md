@@ -16,7 +16,7 @@ This is a release-preparation checklist, not a published release or DOI.
 
 - [x] Root .zenodo.json draft: resource type Software; manuscript title; abstract, keywords, proposed version, language and related work.
 - [x] Citation File Format template with original preprint reference.
-- [x] Public attribution and software archive creator: CloudNya, as directed by the maintainer. Root metadata and CITATION.cff completed for the name. The contribution disclosure distinguishes research direction from AI-generated mathematics.
+- [x] Sole manuscript author and software archive creator: CloudNya, as directed by the maintainer. CloudNya has confirmed reading the manuscript and accepting responsibility for the research record and its public attribution. Root metadata and CITATION.cff use the same name. The [contribution disclosure](../AI-DISCLOSURE.md) distinguishes research direction from AI-generated mathematics.
 - [ ] Maintainer chooses applicable licence(s) and confirms rights; update .zenodo.json and citation metadata accordingly. No default licence assumed.
 - [ ] Confirm Zenodo policy eligibility for this AI-assisted research methodology. No assertion of acceptance.
 - [ ] Create a fixed GitHub release or equivalent manually uploaded research software deposit, verify that the PDF and all source files are included, then publish.
