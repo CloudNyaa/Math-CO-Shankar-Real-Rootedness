@@ -11,7 +11,8 @@ bijects the bad pairs with pairs of sizes d,d+1.
 
 This proves the subtraction of binomial products for these subset pairs;
 the correspondence with runs of the original ballot words and the
-subsequent convolution are separate obligations.
+subsequent convolution are completed by ShankarBallotEnds,
+ShankarRunCoordinates, ShankarConvolution and ShankarBridge.
 -/
 namespace ShankarReflection
 open Finset

@@ -9,8 +9,9 @@ next skeleton letter; a final number records any trailing middle
 letters. This encoding is reversible, and the original legal words
 have skeleton 0^k 2^k.
 
-The endpoint-statistic bijection and full word decomposition into
-the two ballot-count factors are still separate obligations.
+The endpoint-statistic bijection and full word decomposition into the
+ballot-count factors are completed in ShankarHalves,
+ShankarRunCoordinates and ShankarBridge.
 -/
 namespace ShankarGaps
 open Shankar

@@ -5,8 +5,8 @@ import ShankarCoefficients
 
 This file proves the reciprocal-square moment identity from a product of
 linear factors, the derivative sign alternation, and the all-k conclusion
-for explicitB. The equality with the original word polynomial is still
-a separate combinatorial obligation.
+for explicitB. ShankarBridge proves the equality with the original word
+polynomial, and ShankarAudit exports the strengthened paper-level results.
 -/
 noncomputable section
 namespace ShankarAnalytic
@@ -236,10 +236,12 @@ theorem snoc_strictMono {k : ℕ} (r : Fin k → ℝ) (hm : StrictMono r)
     · simpa using hn i
   · exact (not_lt_of_ge (Fin.le_last j) hij).elim
 
-theorem explicitB_large_exact (k : ℕ) (hk : 6 ≤ k) :
-    (∀ z : ℂ, ((explicitB k).map Complex.ofRealHom).eval z = 0 → z.im = 0) ∧
-      (explicitB k).natDegree = k ∧ (explicitB k).roots.card = k ∧
-      (explicitB k).roots.Nodup ∧ ∀ r ∈ (explicitB k).roots, r < 0 := by
+theorem explicitB_large_sign_intervals (k : ℕ) (hk : 6 ≤ k) :
+    ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
+      (∀ i, r i ∈ (auxH k).roots) ∧
+      (∀ a ∈ (auxH k).roots, ∃ i, r i = a) ∧
+      ∀ i : Fin k, (explicitB k).eval ((Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.castSucc) *
+        (explicitB k).eval ((Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.succ) < 0 := by
   classical
   have hk0 : 0 < k := by omega
   let H := auxH k
@@ -265,14 +267,9 @@ theorem explicitB_large_exact (k : ℕ) (hk : 6 ≤ k) :
     obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hh
     exact ⟨j,hj⟩
   let x : Fin (k+1) → ℝ := Fin.snoc r 0
-  have hx : StrictMono x := snoc_strictMono r hm (fun i => (hr i).1)
-  have hxneg : ∀ i, x i ≤ 0 := by
-    intro i
-    rcases Fin.eq_castSucc_or_eq_last i with ⟨i,rfl⟩ | rfl
-    · simpa [x] using (hr i).1.le
-    · simp [x]
-  apply exact_roots_of_alternation (explicitB k) k x (explicitB_ne_zero k)
-    (explicitB_degree_le k) hx hxneg
+  refine ⟨r,hm,fun i => (hr i).1,hmem,hall,?_⟩
+  change ∀ i : Fin k, (explicitB k).eval (x i.castSucc) *
+    (explicitB k).eval (x i.succ) < 0
   intro i
   have hi : x i.castSucc = r i := by simp [x]
   rw [hi]
@@ -308,6 +305,49 @@ theorem explicitB_large_exact (k : ℕ) (hk : 6 ≤ k) :
       omega
     exact (explicitB_root_sign k hk (r i) (hmem i)).2.mpr
       (derivative_largest H (hc.trans hd.symm) hn (aux_leading_pos k hk0) (r i) (hmem i) hmax)
+
+theorem explicitB_large_exact (k : ℕ) (hk : 6 ≤ k) :
+    (∀ z : ℂ, ((explicitB k).map Complex.ofRealHom).eval z = 0 → z.im = 0) ∧
+      (explicitB k).natDegree = k ∧ (explicitB k).roots.card = k ∧
+      (explicitB k).roots.Nodup ∧ ∀ r ∈ (explicitB k).roots, r < 0 := by
+  obtain ⟨r,hm,hn,_,_,hsign⟩ := explicitB_large_sign_intervals k hk
+  let x : Fin (k+1) → ℝ := Fin.snoc r 0
+  have hx : StrictMono x := snoc_strictMono r hm hn
+  have hxneg : ∀ i, x i ≤ 0 := by
+    intro i
+    rcases Fin.eq_castSucc_or_eq_last i with ⟨i,rfl⟩ | rfl
+    · simpa [x] using (hn i).le
+    · simp [x]
+  exact exact_roots_of_alternation (explicitB k) k x (explicitB_ne_zero k)
+    (explicitB_degree_le k) hx hxneg hsign
+
+/-- Strict interlacing in the manuscript: the auxiliary roots are ordered
+and exhausted by r; every successive gap, including the last gap to zero,
+contains a root of explicitB. There are exactly k simple roots of explicitB,
+so these disjoint gaps each contain exactly one and exhaust all its roots. -/
+theorem explicitB_strict_interlacing (k : ℕ) (hk : 6 ≤ k) :
+    ∃ r : Fin k → ℝ, StrictMono r ∧ (∀ i, r i < 0) ∧
+      (∀ a : ℝ, a ∈ (auxH k).roots ↔ ∃ i, r i = a) ∧
+      (∀ i : Fin k, ∃ b : ℝ, b ∈ (explicitB k).roots ∧
+        r i < b ∧ b < (Fin.snoc r (0 : ℝ) : Fin (k+1) → ℝ) i.succ) ∧
+      (explicitB k).roots.card = k ∧ (explicitB k).roots.Nodup := by
+  obtain ⟨r,hm,hn,hmem,hall,hsign⟩ := explicitB_large_sign_intervals k hk
+  have h := explicitB_large_exact k hk
+  refine ⟨r,hm,hn,?_,?_,h.2.2.1,h.2.2.2.1⟩
+  · intro a
+    constructor
+    · exact hall a
+    · rintro ⟨i,rfl⟩
+      exact hmem i
+  · intro i
+    have hx := snoc_strictMono r hm hn
+    obtain ⟨b,hlo,hhi,hzero⟩ := zero_between (explicitB k).continuous
+      (hx (Fin.castSucc_lt_succ i)) (hsign i)
+    exact ⟨b,(Polynomial.mem_roots (explicitB_ne_zero k)).mpr hzero,
+      by simpa using hlo,hhi⟩
+
+#print axioms ShankarAnalytic.explicitB_large_sign_intervals
+#print axioms ShankarAnalytic.explicitB_strict_interlacing
 
 theorem explicitB_small_one : explicitB 1 = 1 := by
   norm_num [explicitB, Finset.sum_range_succ, bcoef, chooseR, prevChoose, prev2Choose, Nat.choose]

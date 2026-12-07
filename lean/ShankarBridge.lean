@@ -10,8 +10,9 @@ bijection. Their weighted self-convolution equals the original word
 polynomial by the checked decomposition. The analytic theorem then
 applies to the actual original polynomial.
 
-The final theorem is unconditional. It is a candidate until this module
-and every imported proof pass Lean and the actual axiom report is read.
+The final theorem is unconditional. The full original development passed
+Lean verification; ShankarAudit additionally checks the literal pattern
+condition and the strengthened manuscript conclusions.
 -/
 noncomputable section
 namespace ShankarBridge

@@ -9,8 +9,9 @@ coefficient ring. With y=z/(1-z), prove the coefficient of
 (1+xy)^(k-1)(1-xy²) equals the ballot endpoint count, and that the
 cumulative self-convolution is exactly the manuscript's explicitB.
 
-This is not a substitute for proving that the original words correspond
-to pairs of ballot words with the requisite endpoint statistics.
+The correspondence between original words and pairs of ballot words with
+the requisite endpoint statistics is established by ShankarHalves and
+ShankarRunCoordinates and completed in ShankarBridge.
 -/
 
 noncomputable section
