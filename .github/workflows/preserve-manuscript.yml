@@ -1,0 +1,53 @@
+name: Preserve verified manuscript bytes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preserve-manuscript.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-manuscript
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Preserve original verified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          curl --fail --silent --show-error --location --retry 3 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/artifacts/16085144606/zip" \
+            -o "$tmp/review.zip"
+          unzip -q "$tmp/review.zip" -d "$tmp/review"
+          test "$(cat "$tmp/review/source-commit.txt")" = "54a7f5117298801a0416f9875d3c05ba09b8c170"
+          (cd "$tmp/review" && sha256sum -c SHA256SUMS)
+          echo "2ade64da0af540d11c5405d876fe7711f6ac36539198163f7417d2211fb2c038  $tmp/review/paper.pdf" | sha256sum -c -
+          test "$(git hash-object paper/main.tex)" = "80f288258bf5bd341e8484a83769720a5ec76c35"
+          mkdir -p records/standalone-verification
+          cp "$tmp/review/paper.pdf" paper/paper.pdf
+          for f in SHA256SUMS build-first.txt build-second.txt diagnostics.txt literal-231.txt source-commit.txt; do
+            cp "$tmp/review/$f" "records/standalone-verification/$f"
+          done
+          (cd paper && sha256sum -c ../records/standalone-verification/SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/paper.pdf records/standalone-verification/
+          if git diff --cached --quiet; then
+            echo "Exact artifact already preserved."
+            exit 0
+          fi
+          git commit -m "Preserve exact verified mathematical manuscript PDF and build evidence"
+          git push origin HEAD:main
