@@ -17,7 +17,7 @@ Verified source: `d6f6abe032ad31a4120049ad36227cd5927ce239`. [Full CI replay](ht
 | ShankarBridge | Original coefficient equality and unconditional conjecture |
 | ShankarAudit | Literal 231 avoidance, statement equivalence, exact degree and distinct negative roots |
 
-The extended audit [passed](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169) at revision `084b664a1cba38991180595bd66dde626311e6b3`. In addition to the original results, it exports relative-order avoidance, the nonzero-polynomial real-rootedness/splitting equivalence, real splitting of the paper polynomial, and strict interlacing for k >= 6.
+The extended audit [passed on integrated main](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47893180993) at revision `300448def2e0fd066ca794e5b5368883a0aa3249`. See [final integrated verification](../records/2026-12-08-final-integrated-verification.md). In addition to the original results, it exports relative-order avoidance, the nonzero-polynomial real-rootedness/splitting equivalence, real splitting of the paper polynomial, and strict interlacing for k >= 6.
 
 The optional `ShankarDiagnostics` module contains the finite native-computation check; no proof module imports it.
 
