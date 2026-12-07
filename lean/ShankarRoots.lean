@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-# Algebra and root-count argument for the candidate proof
+# Algebra and root-count argument
 
 The polynomial arithmetic and real-analysis lemmas below isolate the
 all-parameter inequalities and the last sign-alternation step of the
-manuscript. They do not assume the original conjecture. The derivation of
-the descent coefficient formula and the auxiliary polynomial's ordered
-roots/moment identities still need to be connected to the source definition.
+manuscript. They do not assume the original conjecture. The auxiliary polynomial and sign arguments are completed here and in
+ShankarAnalytic. ShankarBridge connects the coefficient formula to the
+source word definition, and ShankarAudit checks the literal paper statement.
 -/
 
 noncomputable section
