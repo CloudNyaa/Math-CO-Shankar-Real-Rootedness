@@ -13,17 +13,17 @@ Target: Umesh Shankar, [arXiv:2608.30002v2](https://arxiv.org/html/2608.30002v2)
 | Statement correspondence | Original v2 definitions and theorem statements re-read; literal pattern equivalence proved by ShankarAudit.paperValid_iff_sourceValid |
 | Mathematical argument | Analytic manuscript revised to acknowledge Shankar's earlier unrefined enumeration and ballot reflection; no independent human referee |
 | Finite checks | Earlier enumeration/DP/Sturm diagnostics passed. New direct multiset enumeration and literal pattern tests passed for k=1..5, including exact rational signs |
-| Lean | [Run 26](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) passed 12/12 modules. Final original and literal-paper theorems, coefficient formula, exact degree and distinct negative roots depend only on propext, Classical.choice and Quot.sound |
+| Lean | [Original run 26](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) and [standalone run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807) passed all 12 module checks. Final original and literal-paper theorems, coefficient formula, exact degree and distinct negative roots depend only on propext, Classical.choice and Quot.sound |
 | Priority | Provisional; no earlier matching proof identified, but competing full texts unavailable. See [priority audit](PRIORITY_AUDIT.md) |
 | External review | Pending; no author confirmation or independent kernel replay claimed |
-| Manuscript | Revised source compiled successfully twice in the source repository; [PDF artifact and evidence](records/2026-12-08-independent-archive.md). Visual inspection remains pending |
+| Manuscript | Revised source compiled successfully in the standalone repository; [five-page PDF and build logs](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47880274807/artifacts/16085144606). Checksum confirmed and all five pages visually inspected for gross layout defects. [Browser-readable paper](paper/README.md) added; canonical TeX unchanged |
 | Public release | Independent public repository; all 20 scientific payload blobs match the verified source inventory. No GitHub Release, project DOI, formal submission or acceptance recorded |
 | Authorship / licence | Not assigned; human responsibility, publication eligibility and terms remain for the maintainer |
 
 ## Next actions
 
 1. Obtain competing full texts and seek critical mathematical review, including from the original conjecture's author.
-2. Inspect the successfully built revised review PDF; confirm metadata and component rights.
-3. Decide author/creator attribution, licence, and appropriate archive/venue under its actual policies. No release or DOI is implied by this update.
+2. Confirm attribution, metadata and component rights, then include the complete manuscript PDF in the archive.
+3. Confirm deposit eligibility under Zenodo's generative AI policy, creators and licence. See [separate software archive preparation](archive/README.md). No release or DOI is implied by this update.
 
 The proof's separate strict-interlacing observation is in the analytic manuscript, not exported as a dedicated formal theorem. Earlier CI attempts are preserved in [CI history](records/2026-12-07-ci-history.md) and the original theorem replay record, not as current pending proof obligations. See [review questions](REVIEW.md) and [reproduction commands](REPRODUCE.md).
