@@ -1,0 +1,14 @@
+{
+  "source_repository": "CloudNyaa/MATH",
+  "source_revision": "6817d29ad87a68e9e4b3b37446a4491068d6d949",
+  "source_project": "math.CO/shankar-real-rootedness",
+  "verified_lean_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+  "source_verification_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+  "source_files": 33,
+  "adapted": [
+    "README.md",
+    "REVIEW.md"
+  ],
+  "scientific_payload": "See ARTIFACTS.json for exact source blob SHA-1 identifiers; all 20 listed scientific artifacts matched the source inventory before transfer.",
+  "historical_records": "Preserved; dated descriptions are not current publication status."
+}

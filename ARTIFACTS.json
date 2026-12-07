@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "project_id": "math.CO/shankar-real-rootedness",
+  "source_revision": "17317916d57a27fc2f8635c6e27131c98ba51f31",
+  "inventory_date": "2026-12-07",
+  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit.",
+  "artifacts": [
+    {
+      "path": "paper/main.tex",
+      "role": "Revised analytic manuscript; formal verification, prior-work attribution, and limitations",
+      "bytes": 11774,
+      "git_blob_sha1": "80f288258bf5bd341e8484a83769720a5ec76c35"
+    },
+    {
+      "path": "tools/check.py",
+      "role": "enumeration, gap DP and exact Sturm checks",
+      "bytes": 3393,
+      "git_blob_sha1": "d228c25abc7bc05a8aa04f62a08f54edf5f095e5",
+      "sha256": "01d61feb0f5e04f51b7687401dc36d939fe05183b0aeb77ca1d935712fd50dd9"
+    },
+    {
+      "path": "tools/audit.py",
+      "role": "independent legal-prefix DP and sign certificates",
+      "bytes": 2572,
+      "git_blob_sha1": "3cd57966993dfdba6cb33f89435aac3abc85b4cf",
+      "sha256": "adfec1b634b05c1a387264351511fbc8c35206fb810e0ed8530c7401dbb32a73"
+    },
+    {
+      "path": "tools/verify.py",
+      "role": "verification entry point and rational evaluations",
+      "bytes": 1095,
+      "git_blob_sha1": "fe9698c7519e04aa52071dd09a2883214674ce56",
+      "sha256": "f225396c67f2caa5ae54f8e62c0d6d2d027f69e3c4801b403595fd0b31b932d1"
+    },
+    {
+      "path": "tools/verify_literal_231.py",
+      "role": "Independent finite literal-pattern enumeration and exact sign audit",
+      "bytes": 2730,
+      "git_blob_sha1": "73e074cef5d1d454aed2dadbb81d8a33a7c826f2",
+      "sha256": "4fbc685f92f49aeccd7e87a48c6f7557f05a4138ae03cf498c4c9ce0e196a4e7"
+    },
+    {
+      "path": "lean/ShankarAnalytic.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 18990,
+      "git_blob_sha1": "08cde67c98fd1c14005d6e45620a9651edc61142",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarAudit.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 4047,
+      "git_blob_sha1": "7e85407d6efb0fb97a837217ec180321f6f8aa39",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarBallotEnds.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 7875,
+      "git_blob_sha1": "9a5a281c5a5b0d606b3ca8eb8f46c76b2ff1d6e4",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarBridge.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 12243,
+      "git_blob_sha1": "cab9ff95c7d132278b7fa54693be5de31076b4b2",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarCoefficients.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 10222,
+      "git_blob_sha1": "29010720a9600459b04deba77b59281ce03dd385",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarConvolution.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 8430,
+      "git_blob_sha1": "91f2e1c3703cd99029310cbfa3a933afd4ff5b5f",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarGaps.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 7611,
+      "git_blob_sha1": "d7a1c8a13f2b6cf81c74f24cf11e085b2ffa54f0",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarHalves.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 18237,
+      "git_blob_sha1": "5e29cca77e3078e99cf7594aea1031124a770093",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarReflection.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 11040,
+      "git_blob_sha1": "126ebb5e98954ad3869385da955358b5f359af2c",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarRoots.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 20211,
+      "git_blob_sha1": "c293e207f8668a0144bcc049235db342a1dfe41f",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarRunCoordinates.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 14714,
+      "git_blob_sha1": "2100ed3a9f0864801a7ac864843045d588c39724",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/ShankarWords.lean",
+      "role": "Machine-checked Lean proof module",
+      "bytes": 15334,
+      "git_blob_sha1": "02637e1ed8f212c1718a4b70418b77267fee0c11",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "role": "Pinned Lean/Mathlib build configuration",
+      "bytes": 3115,
+      "git_blob_sha1": "f26afea8a8babe7de93d77c0296c9e4f69ef5ed3",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "role": "Pinned Lean/Mathlib build configuration",
+      "bytes": 872,
+      "git_blob_sha1": "62f024df864ff10500d1a2c25d66e63509ae5ce2",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "role": "Pinned Lean/Mathlib build configuration",
+      "bytes": 25,
+      "git_blob_sha1": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+      "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+      "verification_status": "passed"
+    }
+  ],
+  "generated_artifacts": [],
+  "formal_verification": {
+    "theorem": "ShankarAudit.paper_conjecture",
+    "original_theorem": "ShankarBridge.original_conjecture",
+    "additional_theorems": [
+      "ShankarAudit.paperValid_iff_sourceValid",
+      "ShankarAudit.paperPolynomial_eq",
+      "ShankarAudit.paper_coeff",
+      "ShankarAudit.paper_simple_negative",
+      "ShankarAudit.paper_degree"
+    ],
+    "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
+    "run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
+    "modules_passed": 12,
+    "modules_total": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Original conjecture and main manuscript strengthening; not a novelty, independent review or publication decision"
+  }
+}

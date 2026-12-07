@@ -1,0 +1,44 @@
+name = "shankar_real_rootedness"
+version = "0.1.0"
+defaultTargets = ["ShankarWords", "ShankarRoots", "ShankarReflection", "ShankarCoefficients", "ShankarAnalytic", "ShankarBallotEnds", "ShankarConvolution", "ShankarGaps", "ShankarHalves", "ShankarRunCoordinates", "ShankarBridge", "ShankarAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "ShankarWords"
+
+[[lean_lib]]
+name = "ShankarRoots"
+
+[[lean_lib]]
+name = "ShankarReflection"
+
+[[lean_lib]]
+name = "ShankarCoefficients"
+
+[[lean_lib]]
+name = "ShankarAnalytic"
+
+[[lean_lib]]
+name = "ShankarBallotEnds"
+
+[[lean_lib]]
+name = "ShankarConvolution"
+
+[[lean_lib]]
+name = "ShankarGaps"
+
+[[lean_lib]]
+name = "ShankarHalves"
+
+[[lean_lib]]
+name = "ShankarRunCoordinates"
+
+[[lean_lib]]
+name = "ShankarBridge"
+
+[[lean_lib]]
+name = "ShankarAudit"

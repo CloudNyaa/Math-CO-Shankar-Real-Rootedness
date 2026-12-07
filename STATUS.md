@@ -1,0 +1,29 @@
+# Current status — Shankar real-rootedness
+
+Updated 2026-12-08. **Complete Lean proof of the original conjecture and its main manuscript strengthening.** See [current audit](records/2026-12-08-statement-audit.md), [earlier successful original proof](records/2026-12-07-lean-original-conjecture.md), and [artifact inventory](ARTIFACTS.json).
+
+## Mathematical result
+
+Target: Umesh Shankar, [arXiv:2608.30002v2](https://arxiv.org/html/2608.30002v2), Conjecture 9.1 and Eq. (6.9). For every positive integer k the descent polynomial of regular three-letter lattice words avoiding 231 has only real roots. For k>=3 it has degree k and exactly k distinct negative roots. The exact binomial coefficient formula and degree for k>=2 are also formally established. The proof derives the coefficients from the word definition rather than assuming the formula.
+
+## Evidence dimensions
+
+| Dimension | State |
+|---|---|
+| Statement correspondence | Original v2 definitions and theorem statements re-read; literal pattern equivalence proved by ShankarAudit.paperValid_iff_sourceValid |
+| Mathematical argument | Analytic manuscript revised to acknowledge Shankar's earlier unrefined enumeration and ballot reflection; no independent human referee |
+| Finite checks | Earlier enumeration/DP/Sturm diagnostics passed. New direct multiset enumeration and literal pattern tests passed for k=1..5, including exact rational signs |
+| Lean | [Run 26](https://github.com/CloudNyaa/MATH/actions/runs/47870815024) passed 12/12 modules. Final original and literal-paper theorems, coefficient formula, exact degree and distinct negative roots depend only on propext, Classical.choice and Quot.sound |
+| Priority | Provisional; no earlier matching proof identified, but competing full texts unavailable. See [priority audit](PRIORITY_AUDIT.md) |
+| External review | Pending; no author confirmation or independent kernel replay claimed |
+| Manuscript | Revised review draft; source updated; build evidence for revised source must be inspected before claiming PDF validation |
+| Public release | Research files in GitHub; no project DOI, formal submission or acceptance recorded |
+| Authorship / licence | Not assigned; human responsibility, publication eligibility and terms remain for the maintainer |
+
+## Next actions
+
+1. Obtain competing full texts and seek critical mathematical review, including from the original conjecture's author.
+2. Build and inspect the revised review PDF; confirm metadata and component rights.
+3. Decide author/creator attribution, licence, and appropriate archive/venue under its actual policies. No release or DOI is implied by this update.
+
+The proof's separate strict-interlacing observation is in the analytic manuscript, not exported as a dedicated formal theorem. Earlier CI attempts are preserved in [CI history](records/2026-12-07-ci-history.md) and the original theorem replay record, not as current pending proof obligations. See [review questions](REVIEW.md) and [reproduction commands](REPRODUCE.md).
