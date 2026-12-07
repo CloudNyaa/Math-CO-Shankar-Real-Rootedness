@@ -1,12 +1,13 @@
 import Mathlib
 
 /-!
-# Shankar Conjecture 9.1: statement and finite combinatorial checks
+# Shankar Conjecture 9.1: word definitions and enumeration transport
 
 This module distinguishes the original finite-function word definition from
-a prefix-pruned list enumerator. The all-k equality between the enumerator
-and the original word polynomial, the coefficient formula, and the
-all-k real-rootedness theorem remain separate proof obligations.
+a prefix-pruned list enumerator. The all-k equality between the enumerator and the original word polynomial
+is proved below. ShankarBridge proves the coefficient formula and original
+conjecture, and ShankarAudit verifies the literal paper statement.
+The finite native-computation diagnostic is isolated in ShankarDiagnostics.
 -/
 
 namespace Shankar
@@ -118,25 +119,9 @@ def desc (w : List Letter) : ℕ :=
 
 def descCount (k d : ℕ) : ℕ := ((words k).filter fun w => desc w = d).card
 
-def smallTable : ℕ → List ℕ
-  | 1 => [1]
-  | 2 => [1,2,1]
-  | 3 => [1,6,10,4]
-  | 4 => [1,12,43,50,15]
-  | 5 => [1,20,125,288,238,56]
-  | _ => []
-
--- Finite enumerator check; no claim of an all-k formula.
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
-theorem smallTables :
-    ∀ k : Fin 6, ∀ d : Fin 16, 0 < k.val →
-      descCount k.val d.val = ((smallTable k.val)[d.val]?).getD 0 := by
-  native_decide
 
 #print Shankar.OriginalConjecture
 #print axioms Shankar.mem_enumerate
-#print axioms Shankar.smallTables
 
 /-! The recursive enumerator corresponds to the actual prefix-count definition. -/
 
