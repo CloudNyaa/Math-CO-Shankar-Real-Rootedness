@@ -6,7 +6,8 @@ import ShankarReflection
 This module connects the prefix-constrained subset pair count to the
 ordered cumulative endpoint inequalities of the ballot-word argument.
 Coordinates are zero-based, so the last B endpoint n represents r=n+1.
-The subsequent correspondence with actual words is kept separate.
+The correspondence with actual words is established in ShankarRunCoordinates
+and connected to the original word polynomial in ShankarBridge.
 -/
 namespace ShankarBallotEnds
 open Finset ShankarReflection
