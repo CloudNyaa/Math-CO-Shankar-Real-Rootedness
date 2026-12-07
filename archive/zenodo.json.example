@@ -1,0 +1,29 @@
+{
+  "title": "Real-rootedness of a descent polynomial of restricted lattice words: A proof of Shankar's Conjecture 9.1",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>Executable Lean 4 formalization and exact Python verification materials accompanying the mathematical manuscript of the same title. The formal development proves Umesh Shankar's Conjecture 9.1 (arXiv:2608.30002v2) directly from the literal 231-avoidance definition, together with an explicit coefficient formula and distinct negative roots for k ≥ 3. Twelve Lean modules and a manuscript/diagnostics job passed the standalone verification run 47880274807. The final theorem depends only on propext, Classical.choice and Quot.sound.</p><p>The repository records an investigation of autonomous AI-assisted mathematical research under the maintainer's direction. ChatGPT generated the mathematical argument, formalization, verification programs and manuscript; the maintainer's actual research role and responsibilities must be disclosed and confirmed before deposit. See AI-DISCLOSURE.md, the original-paper citation, and the verification records. No independent human review, definitive priority, author endorsement or peer-reviewed publication is claimed.</p>",
+  "creators": [],
+  "access_right": "open",
+  "keywords": [
+    "combinatorics",
+    "lattice words",
+    "descent polynomials",
+    "real-rootedness",
+    "Lean 4",
+    "formal verification",
+    "AI-assisted mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2608.30002v2",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}
