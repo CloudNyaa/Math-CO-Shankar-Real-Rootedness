@@ -3,13 +3,16 @@
   "project_id": "math.CO/shankar-real-rootedness",
   "source_revision": "17317916d57a27fc2f8635c6e27131c98ba51f31",
   "inventory_date": "2026-12-07",
-  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit.",
+  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit. The current manuscript attribution revision is separately recorded; the original verified mathematical payload remains traceable.",
   "artifacts": [
     {
       "path": "paper/main.tex",
       "role": "Revised analytic manuscript; formal verification, prior-work attribution, and limitations",
-      "bytes": 11774,
-      "git_blob_sha1": "80f288258bf5bd341e8484a83769720a5ec76c35"
+      "bytes": 11834,
+      "git_blob_sha1": "d6d62cdcccc25ca9f26e52f4d0b5de1b1dc377cd",
+      "original_git_blob_sha1": "80f288258bf5bd341e8484a83769720a5ec76c35",
+      "original_bytes": 11774,
+      "revision_note": "CloudNya attribution and disclosure wording only; mathematical text unchanged. Original source blob remains in history."
     },
     {
       "path": "tools/check.py",
