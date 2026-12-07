@@ -210,11 +210,16 @@ The companion Lean development uses the literal $231$-avoidance condition (three
 - `ShankarAudit.paper_conjecture`;
 - `ShankarAudit.paper_coeff`;
 - `ShankarAudit.paper_simple_negative`;
-- `ShankarAudit.paper_degree`.
+- `ShankarAudit.paper_degree`;
+- `ShankarAudit.pattern231_iff_order`;
+- `ShankarAudit.avoids231_iff_order`;
+- `ShankarAudit.realRooted_iff_splits`;
+- `ShankarAudit.paper_splits`;
+- `ShankarAudit.paper_strict_interlacing`.
 
 For $k\geq3$ the formalized result includes the degree, the number of real roots counted with multiplicity, their distinctness and negativity, and the absence of nonreal complex roots.
 
-All twelve module jobs passed on Lean 4.19.0 and Mathlib v4.19.0 in [the complete verification run](https://github.com/CloudNyaa/MATH/actions/runs/47870815024), at [source revision d6f6abe](https://github.com/CloudNyaa/MATH/commit/d6f6abe032ad31a4120049ad36227cd5927ce239). The final axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`; no unproved axiom or native computation dependency occurs in the final results. The separate finite enumerator diagnostic uses native computation but is not used in the proof. The strict-interlacing observation in the analytic argument is not exported as a separate Lean theorem. Formal verification does not establish historical priority or replace independent mathematical review.
+The original twelve-module proof and the extended audit passed on Lean 4.19.0 and Mathlib v4.19.0; see [the extended verification run](https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169) at source revision `084b664`. The audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. The relative-order $231$ condition is formally equivalent to the literal encoding. For nonzero real polynomials the complex-zero criterion is equivalent to splitting over $\mathbb R$; the paper polynomial splits for every positive $k$. For $k\geq6$, the exported strict-interlacing theorem certifies a zero in each successive gap between ordered auxiliary roots, including the last gap to zero, with exactly $k$ distinct zeros. Native computation is confined to the optional `ShankarDiagnostics` module, outside the main proof dependency tree. Formal verification does not establish historical priority or replace independent human mathematical review.
 
 ## References
 
