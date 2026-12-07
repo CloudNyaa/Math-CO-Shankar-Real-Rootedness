@@ -3,17 +3,18 @@
   "project_id": "math.CO/shankar-real-rootedness",
   "source_revision": "17317916d57a27fc2f8635c6e27131c98ba51f31",
   "inventory_date": "2026-12-07",
-  "scope": "Scientific payload only. Git blob identifiers and sizes are from the inspected tree. SHA-256 is included only for exact matched bytes measured locally in the workspace audit. The current manuscript attribution revision is separately recorded; the original verified mathematical payload remains traceable. Release-review branch changes are recorded separately and are not represented as already verified.",
+  "scope": "Scientific source payload and verified provenance. The original verification records are retained; extended-audit declarations passed on the recorded branch revision. Documentation-only refinements and integrated main replay are tracked separately.",
   "artifacts": [
     {
       "path": "paper/main.tex",
       "role": "Revised analytic manuscript; formal verification, prior-work attribution, and limitations",
-      "bytes": 11987,
-      "git_blob_sha1": "71f77c7f004ef749c78c3d9eb52b6db22ef6b2fd",
+      "bytes": 12502,
+      "git_blob_sha1": "f14acaf0c0bf6f38d6a6f8d8888efde068b39efa",
       "original_git_blob_sha1": "80f288258bf5bd341e8484a83769720a5ec76c35",
       "original_bytes": 11774,
-      "revision_note": "CloudNya attribution and disclosure of ChatGPT verification design and execution and maintainer-confirmed separate-context Gemini blind review; mathematical text unchanged. Original and previous source blobs remain in history.",
-      "previous_git_blob_sha1": "d6d62cdcccc25ca9f26e52f4d0b5de1b1dc377cd"
+      "revision_note": "Updated formal-verification section to list the audited theorem interfaces and optional diagnostic isolation; mathematical proof text unchanged.",
+      "previous_git_blob_sha1": "71f77c7f004ef749c78c3d9eb52b6db22ef6b2fd",
+      "release_review_status": "documentation revision; integrated main replay pending"
     },
     {
       "path": "tools/check.py",
@@ -52,8 +53,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "08cde67c98fd1c14005d6e45620a9651edc61142",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarAudit.lean",
@@ -64,17 +68,22 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "7e85407d6efb0fb97a837217ec180321f6f8aa39",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarBallotEnds.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 7875,
-      "git_blob_sha1": "9a5a281c5a5b0d606b3ca8eb8f46c76b2ff1d6e4",
+      "bytes": 7950,
+      "git_blob_sha1": "888349aa396b42fe43f0658d8861869c0660624e",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "9a5a281c5a5b0d606b3ca8eb8f46c76b2ff1d6e4",
+      "revision_note": "Module header documentation only; Lean declarations unchanged.",
+      "release_review_status": "documentation revision; integrated main replay pending"
     },
     {
       "path": "lean/ShankarBridge.lean",
@@ -85,8 +94,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "cab9ff95c7d132278b7fa54693be5de31076b4b2",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarCoefficients.lean",
@@ -97,17 +109,22 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "29010720a9600459b04deba77b59281ce03dd385",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarConvolution.lean",
       "role": "Machine-checked Lean proof module",
-      "bytes": 8430,
-      "git_blob_sha1": "91f2e1c3703cd99029310cbfa3a933afd4ff5b5f",
+      "bytes": 8490,
+      "git_blob_sha1": "a6503df4742b284a4be7634f418c6b3be837c7cb",
       "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
-      "verification_status": "passed"
+      "previous_git_blob_sha1": "91f2e1c3703cd99029310cbfa3a933afd4ff5b5f",
+      "revision_note": "Module header documentation only; Lean declarations unchanged.",
+      "release_review_status": "documentation revision; integrated main replay pending"
     },
     {
       "path": "lean/ShankarGaps.lean",
@@ -118,8 +135,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "d7a1c8a13f2b6cf81c74f24cf11e085b2ffa54f0",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarHalves.lean",
@@ -139,8 +159,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "126ebb5e98954ad3869385da955358b5f359af2c",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarRoots.lean",
@@ -151,8 +174,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "c293e207f8668a0144bcc049235db342a1dfe41f",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/ShankarRunCoordinates.lean",
@@ -172,8 +198,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "02637e1ed8f212c1718a4b70418b77267fee0c11",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/lake-manifest.json",
@@ -193,8 +222,11 @@
       "source_run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
       "previous_git_blob_sha1": "62f024df864ff10500d1a2c25d66e63509ae5ce2",
       "previous_verification_status": "passed",
-      "release_review_status": "pending actual branch CI replay",
-      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields."
+      "release_review_status": "passed branch replay",
+      "revision_note": "Gemini review remediation: updated stage documentation, diagnostic isolation, or explicit theorem exports as applicable. Original verified revision retained in source fields.",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     },
     {
       "path": "lean/lean-toolchain",
@@ -210,7 +242,10 @@
       "role": "Optional finite native-computation diagnostic, not a main proof dependency",
       "bytes": 713,
       "git_blob_sha1": "1bef6ffaf3e9faa1cfecddf74dae1176943661f0",
-      "release_review_status": "pending separate replay"
+      "release_review_status": "passed branch replay",
+      "release_review_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "release_review_run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "verification_status": "passed"
     }
   ],
   "generated_artifacts": [],
@@ -222,7 +257,12 @@
       "ShankarAudit.paperPolynomial_eq",
       "ShankarAudit.paper_coeff",
       "ShankarAudit.paper_simple_negative",
-      "ShankarAudit.paper_degree"
+      "ShankarAudit.paper_degree",
+      "ShankarAudit.pattern231_iff_order",
+      "ShankarAudit.avoids231_iff_order",
+      "ShankarAudit.realRooted_iff_splits",
+      "ShankarAudit.paper_splits",
+      "ShankarAudit.paper_strict_interlacing"
     ],
     "source_revision": "d6f6abe032ad31a4120049ad36227cd5927ce239",
     "run": "https://github.com/CloudNyaa/MATH/actions/runs/47870815024",
@@ -233,6 +273,26 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "scope": "Original conjecture and main manuscript strengthening; not a novelty, independent review or publication decision"
+    "scope": "Original conjecture, strengthened manuscript results, relative-order avoidance, nonzero-polynomial real-rootedness/splitting equivalence and strict interlacing; not novelty, human review or publication eligibility.",
+    "extended_audit": {
+      "source_revision": "084b664a1cba38991180595bd66dde626311e6b3",
+      "run": "https://github.com/CloudNyaa/Math-CO-Shankar-Real-Rootedness/actions/runs/47890045169",
+      "audited_declarations": 11,
+      "status": "passed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "optional_diagnostics": {
+        "module": "ShankarDiagnostics",
+        "status": "passed separate replay",
+        "extra_axiom": "Lean.ofReduceBool",
+        "imported_by_main_proof": false
+      }
+    },
+    "integrated_main_replay": {
+      "status": "pending"
+    }
   }
 }
