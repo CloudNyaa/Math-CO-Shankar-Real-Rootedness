@@ -4,7 +4,7 @@
 
 *Mathematical research manuscript · 8 December 2026 · CloudNya*
 
-**[Read the complete paper in your browser](paper/README.md)** · [LaTeX source](paper/main.tex) · **[Read the paper (PDF)](paper/paper.pdf)** · [Permanent build evidence](records/standalone-verification/)
+**[Read the complete paper in your browser](paper/README.md)** · [LaTeX source](paper/main.tex) · **[Read the paper (PDF)](paper/paper.pdf)** · [Manuscript build evidence](records/attributed-manuscript/) · [Original verification evidence](records/standalone-verification/)
 
 ## Abstract
 
@@ -46,4 +46,4 @@ The [standalone verification run](https://github.com/CloudNyaa/Math-CO-Shankar-R
 
 The review manuscript remains the primary presentation. The executable Lean and Python supplement can be archived as research software alongside the full manuscript. [Archive preparation](archive/README.md) and the [Zenodo metadata draft](.zenodo.json) are separate from the mathematical paper. No DOI, formal submission, author endorsement, or first-proof determination is claimed. The AI-assisted research nature is disclosed; the designated research creator is CloudNya; licence and deposit eligibility remain to be confirmed.
 
-This project was transferred from the [original source revision in CloudNyaa/MATH](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). All 19 non-manuscript scientific source files remain byte-for-byte identical to the original inventory. The manuscript attribution and disclosure have been updated without changing the mathematical argument. The checked PDF is permanently tracked in this repository; its SHA-256 and original build logs are preserved alongside it.
+This project was transferred from the [original source revision in CloudNyaa/MATH](https://github.com/CloudNyaa/MATH/tree/6817d29ad87a68e9e4b3b37446a4491068d6d949/math.CO/shankar-real-rootedness). All 19 non-manuscript scientific source files remain byte-for-byte identical to the original inventory. The manuscript attribution and disclosure have been updated without changing the mathematical argument. The checked PDF is permanently tracked in this repository; its SHA-256 and attributed-manuscript build logs are preserved alongside the historical verification records.
